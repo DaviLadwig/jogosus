@@ -1,0 +1,91 @@
+JORNADA DO SUS — VERSÃO 0.4.1 IDENTIDADE
+
+COMO EXECUTAR
+1. Extraia completamente o ZIP.
+2. Abra a pasta JornadaSUS_V0.4.1_Identidade.
+3. Abra index.html no Chrome, Edge ou Firefox atualizado.
+4. Para testar no celular, publique todos os arquivos em um servidor web
+   estático de teste ou use o modo responsivo do navegador.
+5. A engrenagem da tela inicial permite reiniciar o progresso.
+
+O QUE HÁ DE NOVO
+- V0.4.1: marcas da Prefeitura e da SEMUS na tela inicial, com layout
+  responsivo e SEMUS branca para contraste.
+- Avatares originais estilizados sem feições: cidadão e agente público.
+- Quatro poses de caminhada para cada personagem, animadas enquanto
+  percorrem as ruas, com espelhamento conforme a direção.
+- Cidade ilustrada preservada, com carros em movimento, pássaros,
+  reflexos do rio, rota animada e câmera que acompanha o personagem.
+- Manual/tutorial interativo ao selecionar o perfil pela primeira vez,
+  com exercício inicial sem pontuação. Pode ser pulado ou repetido.
+- Dois perfis jogáveis: cidadão e agente público, com missões, quiz,
+  casos e progresso independentes.
+- O perfil de agente público tem foco inicial em ACS, orientação,
+  atendimento e articulação da rede; não representa todos os cargos.
+- Respeito à preferência de movimento reduzido do dispositivo.
+
+DIREÇÃO VISUAL
+Tela inicial de jogo, sem menu lateral, barra de navegação inferior,
+dashboard ou painel administrativo. Durante o jogo, apenas os controles
+necessários, incluindo voltar e pontuação.
+Paleta inspirada no recorte da bandeira municipal apresentado: vermelho,
+amarelo e azul. As marcas da Prefeitura de Vitória do Mearim e da SEMUS fornecidas pelo
+solicitante aparecem na abertura. A SEMUS é exibida em branco via CSS,
+com o arquivo original preservado.
+
+CIDADE INTERATIVA
+- Arte original em alta resolução (1536 x 1024), preservada da V0.3.
+- Oito serviços identificados: UBS rural, UBS da sede, escola, CAPS,
+  hospital, farmácia, regulação e base SAMU, além da residência.
+- Clique nos prédios, nos rótulos ou nos atalhos de serviços.
+- No perfil agente, também é possível selecionar a residência.
+- Caminhos seguem um grafo desenhado sobre as ruas da ilustração.
+- Arraste a cidade para explorar. Controles de zoom, visão geral e
+  centralização do personagem. No telefone, o arraste é por rolagem
+  nativa de toque; no computador, também funciona com o mouse.
+- A cidade é fictícia. Não é um mapa georreferenciado nem uma reprodução
+  fiel de Vitória do Mearim. As ruas e as unidades são ilustrativas.
+- A arte é 2D com aparência 3D; não é um cenário 3D navegável.
+  Os demais movimentos no cenário são decorativos.
+
+CONTEÚDO
+Cada perfil tem cinco missões, oito perguntas de quiz e três casos
+com duas decisões cada. São dez missões, dezesseis perguntas e seis
+casos no total. As regras do SUS são compartilhadas, com referências
+educativas adicionais para agentes.
+As respostas geram feedback educativo. O máximo é 190 pontos por perfil.
+O progresso fica no armazenamento local do navegador, sem envio de dados.
+Repetir não duplica os pontos da primeira tentativa.
+O progresso anterior do cidadão pode ser migrado se o armazenamento
+da versão anterior estiver acessível na mesma origem. A disponibilidade
+pode variar por navegador ou URL, especialmente em arquivos locais.
+
+ARQUIVOS
+index.html       Interface do jogo
+styles.css       Paleta, animações e aparência responsiva
+conteudo.js      Conteúdo educativo do cidadão e serviços
+agentes.js       Conteúdo educativo dos agentes públicos
+mapa.js          Grafo de rotas, interação, câmera e avatares
+app.js           Tutorial, perfis, missões, quiz, casos, regras e pontos
+assets/          Artes originais em WebP (cidade, avatares e veículos)
+
+SEM BACKEND
+HTML, CSS, JavaScript e Canvas 2D nativos. Sem banco, painel administrativo,
+bibliotecas/CDNs externas, login, ou APK nesta etapa.
+Funciona localmente sem conexão, exceto ao abrir referências oficiais.
+
+VALIDAÇÃO TÉCNICA
+Sintaxe JavaScript verificada. Testados 81 pares de rotas, interpolação,
+seleção dos serviços, tutorial, fluxos dos dois perfis, pontuação e reset
+com DOM simulado. Testada a renderização Canvas da rota e a câmera.
+Na V0.4.1, verificados os arquivos originais das marcas, a presença apenas
+na abertura e o retorno à tela inicial por navegador simulado.
+A interface completa, o layout responsivo e as animações CSS ainda precisam
+ser conferidos em navegador real e dispositivos móveis.
+
+CONTEÚDO EDUCATIVO
+Os cenários são demonstrativos e não substituem avaliação profissional.
+Antes de publicação, validar serviços e fluxos com equipe de saúde e
+gestão municipal. As cores de Manchester são apenas exemplos educativos;
+não servem para autoavaliação ou classificação clínica.
+Referências oficiais do Ministério da Saúde estão no módulo Regras do SUS.
