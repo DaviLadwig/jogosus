@@ -281,3 +281,178 @@ dialog{max-width:calc(100% - 28px);width:420px;border:3px solid #a9d2ff;border-r
   .mode .small-line{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){.track.track-long span{transition:none}}
+
+/* V0.7 — abertura Jornada (modelo 03). A arte é independente dos controles,
+   para manter textos, ações, teclado e instalação PWA totalmente funcionais. */
+.game[data-screen="home"]{background:#fff4df}
+.game[data-screen="home"] .hud{
+  height:calc(54px + env(safe-area-inset-top,0px));
+  gap:7px;padding:calc(7px + env(safe-area-inset-top,0px)) 13px 7px;
+}
+.game[data-screen="home"] .hud .points{
+  background:#092d72e8;border-color:#fff8;height:35px;font-size:14px;
+  box-shadow:0 2px 6px #123d7750;
+}
+.game[data-screen="home"] .hud .coin{height:22px;width:22px;font-size:15px}
+.game[data-screen="home"] .hud .settings{
+  width:37px;height:37px;flex-basis:37px;border-radius:13px;
+  background:#093a85e8;border:1.5px solid #ffffffbd;box-shadow:0 2px 5px #173c7760;font-size:22px;
+}
+.home-jornada{
+  --home-navy:#092765;
+  --home-cream:#fff3df;
+  --home-blue:#075ac9;
+  --home-gold:#ffca2d;
+  display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;
+  background:var(--home-cream);color:var(--home-navy);position:relative;
+  overflow:hidden;isolation:isolate;
+}
+.home-hero{
+  position:relative;flex:1 0 auto;min-height:330px;
+  height:clamp(330px,calc(100dvh - 308px),800px);
+  overflow:hidden;background:#75ccf9;isolation:isolate;
+}
+.home-art{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  object-position:center 26%;max-width:none;
+}
+.home-hero::after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,#fff0 0%,#fff0 85%,#fff3df12 98%,#fff3df48 100%);
+}
+.home-title{
+  position:relative;z-index:2;text-align:center;
+  width:100%;padding:calc(55px + env(safe-area-inset-top,0px)) 15px 0;
+}
+.home-title h1{
+  display:inline-block;margin:0;font-size:clamp(43px,12.3vw,82px);
+  color:#063581;text-transform:uppercase;font-weight:1000;
+  font-style:italic;letter-spacing:-.064em;line-height:.86;
+  text-shadow:0 1px 0 #052962,0 3px 0 #06265e,0 4px 0 #061f53,0 6px 11px #a2e1fb99;
+}
+.home-title h1 span{display:block;font-size:.9em;letter-spacing:-.048em;margin-top:.065em;text-transform:none}
+.home-ribbon{
+  position:relative;display:block;width:clamp(150px,48%,330px);
+  height:31px;margin:10px auto 0;transform:rotate(-2deg);
+}
+.home-ribbon i{position:absolute;inset:0;display:block}
+.home-ribbon i:first-child{
+  background:#ffcb24;clip-path:polygon(0 64%,16% 23%,35% 14%,54% 35%,76% 52%,100% 15%,85% 72%,66% 86%,44% 62%,22% 55%);
+}
+.home-ribbon i:last-child{
+  background:#ed3539;clip-path:polygon(38% 51%,58% 64%,76% 64%,100% 24%,89% 66%,77% 86%,59% 79%);
+}
+.home-controls{
+  z-index:3;position:relative;flex:0 0 auto;width:100%;
+  padding:0 clamp(19px,5vw,36px) 9px;margin-top:-12px;
+  background:linear-gradient(180deg,transparent 0,transparent 10px,var(--home-cream) 10px);
+}
+.home-main-actions{width:min(100%,490px);margin:auto;display:flex;flex-direction:column;gap:12px}
+.home-play{
+  position:relative;display:flex;align-items:center;justify-content:center;gap:14px;
+  width:100%;min-height:64px;padding:11px 20px;border-radius:34px;
+  color:#fff;background:linear-gradient(180deg,#1675eb 0%,#0756c0 61%,#0647ac 100%);
+  box-shadow:0 7px 0 #ffc626,0 10px 0 #d39208,0 13px 14px #683d1a36;
+  border:2px solid #75b9ff;text-shadow:0 3px 0 #07367c;
+  font-size:clamp(32px,9vw,44px);font-weight:1000;line-height:1.08;letter-spacing:-.055em;margin-bottom:6px;
+}
+.home-triangle{
+  display:block;width:0;height:0;border-top:13px solid transparent;
+  border-bottom:13px solid transparent;border-left:21px solid var(--home-gold);
+  filter:drop-shadow(0 2px 0 #a56703);
+}
+.home-secondary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.home-mode{
+  min-height:56px;display:flex;align-items:center;justify-content:center;gap:10px;
+  border-radius:17px;background:linear-gradient(#fff,#f5f7fa);color:var(--home-navy);
+  border:2px solid #153774;
+  box-shadow:0 3px 0 #9eb0ca,0 5px 9px #47391a12;padding:8px 9px;
+  font-size:clamp(17px,4.6vw,22px);font-weight:900;line-height:1.02;text-align:center;
+}
+.home-mode-icon{position:relative;flex:0 0 30px;width:30px;height:30px;display:block}
+.cap-icon::before{content:"";position:absolute;inset:2px 0 10px;background:#0d51b5;clip-path:polygon(50% 0,100% 38%,50% 85%,0 38%)}
+.cap-icon::after{content:"";position:absolute;left:7px;right:7px;top:16px;height:9px;background:#0d51b5;clip-path:polygon(0 0,50% 40%,100% 0,100% 65%,50% 100%,0 65%)}
+.cross-icon::before{content:"";position:absolute;inset:0;background:#153a82;clip-path:polygon(33% 0,67% 0,67% 33%,100% 33%,100% 67%,67% 67%,67% 100%,33% 100%,33% 67%,0 67%,0 33%,33% 33%)}
+.cross-icon::after{content:"";position:absolute;inset:4px;background:#fff;clip-path:polygon(33% 0,67% 0,67% 33%,100% 33%,100% 67%,67% 67%,67% 100%,33% 100%,33% 67%,0 67%,0 33%,33% 33%)}
+.home-utilities{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0}
+.home-link{
+  color:#102f6b;background:none;font-size:clamp(12px,3.5vw,15px);font-weight:850;
+  padding:8px 10px;min-height:43px;display:flex;align-items:center;justify-content:center;gap:7px;
+}
+.home-link + .home-link{position:relative}
+.home-link + .home-link::before{content:"";position:absolute;left:0;height:24px;width:1px;background:#173a7866}
+.home-help-icon{width:21px;height:21px;display:grid;place-items:center;border:2px solid currentColor;border-radius:50%;font-size:14px;line-height:1}
+.home-download-icon{font-size:26px;line-height:.7;padding:0 1px 3px;border-bottom:2px solid currentColor}
+.home-offline{font-size:11px;line-height:1.25;text-align:center;color:#426b55;font-weight:650;margin:-8px 0 0}
+.home-update{background:#fff;color:#0b459a;border:2px solid #1858b5;border-radius:14px;padding:9px;min-height:44px;font-weight:850}
+.home-play:hover,.home-mode:hover{filter:brightness(1.05)}
+.home-play:active:not(:disabled){transform:translateY(4px);box-shadow:0 3px 0 #ffc626,0 5px 0 #d39208}
+.home-mode:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #9eb0ca}
+.home-institutions{
+  position:relative;flex:0 0 auto;isolation:isolate;width:100%;
+  padding:23px 19px calc(11px + env(safe-area-inset-bottom,0px));
+  background:#073780;color:white;min-height:92px;margin-top:4px;
+}
+.home-institutions::before{
+  content:"";position:absolute;z-index:-1;top:-9px;left:0;right:0;height:33px;
+  background:linear-gradient(100deg,#feca2b 0%,#feca2b 54%,#e63239 82%,#e63239 100%);
+  clip-path:polygon(0 54%,13% 19%,26% 13%,40% 24%,55% 45%,69% 49%,84% 18%,94% 2%,100% 12%,100% 57%,89% 50%,75% 78%,61% 91%,48% 74%,32% 49%,18% 43%,0 79%);
+}
+.home-brands{display:flex;justify-content:center;align-items:center;gap:clamp(11px,4vw,23px);width:min(100%,520px);margin:auto}
+.home-prefeitura{width:clamp(102px,30vw,150px);height:auto;max-height:65px;object-fit:contain;background:#fff;border-radius:5px;padding:3px}
+.home-semus{width:clamp(134px,45vw,230px);height:auto;max-height:65px;object-fit:contain;filter:brightness(0) invert(1)}
+.home-brand-divider{height:40px;flex:0 0 1px;background:#fffd}
+.home-institutions p{text-align:center;margin:7px 0 0;color:#c7d9f3;font-size:10px;font-weight:650;line-height:1.2}
+@media(max-width:359px){
+  .home-controls{padding-left:12px;padding-right:12px}
+  .home-main-actions{gap:9px}
+  .home-play{min-height:56px}
+  .home-mode{font-size:16px;min-height:52px;gap:6px}
+  .home-mode-icon{width:25px;height:25px;flex-basis:25px}
+  .home-link{padding-left:6px;padding-right:6px}
+  .home-institutions{padding-left:10px;padding-right:10px}
+}
+@media(min-width:600px){
+  .game[data-screen="home"] .hud{padding-left:21px;padding-right:21px}
+  .game[data-screen="home"] .hud .settings{width:47px;height:47px;flex-basis:47px;font-size:25px}
+  .game[data-screen="home"] .hud .points{height:43px;font-size:18px}
+  .home-title{padding-top:calc(55px + env(safe-area-inset-top,0px))}
+  .home-title h1{font-size:clamp(75px,10.8vw,110px)}
+  .home-art{object-position:center 33%}
+  .home-main-actions{width:min(100%,610px);gap:15px}
+  .home-play{min-height:82px;font-size:44px;border-radius:44px}
+  .home-mode{min-height:72px;font-size:23px}
+  .home-mode-icon{width:36px;height:36px;flex-basis:36px}
+  .home-link{font-size:18px;min-height:48px;padding:10px 20px}
+  .home-offline{font-size:13px}
+  .home-institutions{padding-top:25px;padding-bottom:calc(15px + env(safe-area-inset-bottom,0px))}
+  .home-prefeitura{width:150px;max-height:90px}
+  .home-semus{width:235px;max-height:82px}
+  .home-brand-divider{height:52px}
+  .home-institutions p{font-size:12px}
+}
+@media(min-width:600px) and (orientation:portrait){
+  .home-hero{min-height:490px;height:clamp(490px,calc(100dvh - 400px),880px)}
+}
+@media(min-width:700px) and (orientation:landscape){
+  .home-jornada{
+    display:grid;grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr);
+    grid-template-rows:minmax(0,1fr) auto;min-height:100dvh;
+  }
+  .home-hero{grid-column:1;grid-row:1/3;min-height:max(560px,100dvh);height:auto;flex:none}
+  .home-art{object-position:center 30%}
+  .home-title{padding-top:clamp(34px,7dvh,76px)}
+  .home-title h1{font-size:clamp(57px,7.8vw,100px)}
+  .home-controls{
+    grid-column:2;grid-row:1;align-self:center;margin:0;padding:64px 29px 12px;
+    background:transparent;
+  }
+  .home-main-actions{max-width:490px;gap:17px}
+  .home-play{font-size:clamp(32px,4vw,44px);min-height:76px}
+  .home-mode{font-size:clamp(17px,2.3vw,24px);min-height:66px;gap:8px}
+  .home-link{font-size:clamp(13px,1.5vw,17px);padding:10px}
+  .home-institutions{grid-column:2;grid-row:2;margin:0;padding-top:26px}
+  .home-brands{gap:13px}
+  .home-prefeitura{width:clamp(90px,12vw,130px)}
+  .home-semus{width:clamp(131px,17.4vw,205px)}
+}

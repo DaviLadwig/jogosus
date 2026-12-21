@@ -1,6 +1,17 @@
-JORNADA DO SUS — VERSÃO 0.6 QUIZ
+JORNADA DO SUS — VERSÃO 0.7 JORNADA
 
-NOVIDADES DA VERSÃO 0.6
+NOVIDADES DA VERSÃO 0.7
+- Nova abertura, baseada no modelo Jornada aprovado: cidade ensolarada,
+  personagens em destaque, botão Jogar azul, controles claros e faixa
+  institucional no rodapé.
+- Agente público com camisa branca e colete azul na abertura, seleção de
+  perfil, tutorial, quiz e quatro quadros de caminhada no mapa.
+- Arte da abertura incluída no cache offline e versão do service worker
+  atualizada para 0.7.0; armazenamento de progresso 0.6 mantido.
+- Layout em coluna no celular e tablet vertical; composição em duas
+  colunas para telas horizontais maiores.
+
+NOVIDADES MANTIDAS DA VERSÃO 0.6
 - Quiz ampliado: 30 perguntas para cada perfil (60 no total).
 - Questões sobre SUS, direitos, Atenção Primária, vacinação, saúde bucal,
   urgência, saúde mental, regulação, participação social, ACS, ACE, PSE,
@@ -20,7 +31,7 @@ NOVIDADES DA VERSÃO 0.6
   preservados. Nenhum banco de dados ou painel administrativo foi adicionado.
 
 COMO PUBLICAR NA VERCEL
-1. Extraia o ZIP e abra a pasta JornadaSUS_V0.6_Quiz.
+1. Extraia o ZIP e abra a pasta JornadaSUS_V0.7_Jornada.
 2. Substitua os arquivos da versão anterior no repositório GitHub,
    mantendo index.html, manifest.webmanifest, service-worker.js e a pasta
    assets na raiz. Os antigos ícones icon-*.png não são mais utilizados.
@@ -53,7 +64,7 @@ Uma resposta incorreta não dá pontos, mas é possível conquistá-los ao
 acertar no replay. Não há pontos duplicados por resposta ou missão.
 Pontuação máxima: 350 pontos por perfil.
 
-A V0.6 utiliza o armazenamento "jornada-sus-v0.6". Na mesma origem
+A V0.7 mantém o armazenamento "jornada-sus-v0.6". Na mesma origem
 (endereço do jogo), tenta migrar as primeiras oito perguntas, as missões
 e os pontos já conquistados a partir das versões 0.4/0.5.
 Os créditos dos antigos casos são transferidos às seis perguntas adaptadas
@@ -82,7 +93,7 @@ A instalação e as atualizações necessitam de internet e contexto seguro
   python -m http.server 8000
 e abra http://localhost:8000. Abrir index.html como arquivo local permite
 jogar, mas não habilita a instalação PWA.
-A cada nova versão, altere VERSION no service-worker.js (agora 0.6.0)
+A cada nova versão, altere VERSION no service-worker.js (agora 0.7.0)
 e revise ASSETS. O cache da versão anterior é removido na ativação da nova.
 
 ARQUIVOS
@@ -99,12 +110,15 @@ vercel.json          Deploy estático e cache HTTP
 assets/              Artes, marcas e novos ícones PNG
 
 VALIDAÇÃO
-Testes simulados de navegação, das 60 perguntas, das 10 missões,
+Na versão 0.6, testes simulados de navegação, das 60 perguntas, das 10 missões,
 dos 81 pares de rotas, migração, aceitação dos dois prédios UBS,
 pontuação, repetição sem duplicação e persistência foram executados.
 A sintaxe JavaScript, as referências e as dimensões dos ícones foram
-verificadas. A interface responsiva, instalação e ícone em aparelhos
-reais ainda precisam de conferência.
+verificadas. Na V0.7, repetimos os testes simulados completos de lógica e cache,
+com a nova arte entre os 19 arquivos offline. Validamos dimensões,
+transparência e separação de todos os quadros do atlas. A renderização
+visual em navegador e a instalação em dispositivos reais ainda precisam
+ser conferidas: o navegador de testes local estava indisponível.
 
 REFERÊNCIAS EDUCATIVAS
 Ministério da Saúde — SUS, Atenção Primária, Saúde Bucal, ACS, ACE,

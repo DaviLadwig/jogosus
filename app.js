@@ -50,7 +50,34 @@ function result(title,msg,actions){return activity('<div class="result-card"><di
 function render(){save();if(screen==='home')home();if(screen==='role')rolePicker();if(screen==='tutorial')tutorial();if(screen==='map')map();if(screen==='quiz')quiz();if(screen==='rules')rules()}
 function sprite(r=role,extra=''){return '<span class="avatar-sprite '+r+' '+extra+'" aria-hidden="true"></span>'}
 function home(){
- view.innerHTML='<section class="start-screen"><div class="title-lockup"><h1>Jornada<span>do SUS</span></h1><div class="flag-stripe" aria-hidden="true"><i></i><i></i><i></i></div><p>Uma aventura pela saúde da sua cidade</p></div><div class="hero-duo" role="img" aria-label="Personagens: cidadão e agente público">'+sprite('citizen','stand-citizen')+sprite('agent','stand-agent')+'</div><div class="start-actions"><button class="button yellow primary-play" data-nav="map"><span class="play-triangle" aria-hidden="true"></span>Jogar</button><div class="mode-options"><button class="mode red-mode" data-nav="quiz"><span class="mode-icon" aria-hidden="true">?</span><span>Quiz</span><small class="small-line">30 perguntas por perfil</small></button><button class="mode" data-nav="rules"><span class="mode-icon" aria-hidden="true">▣</span><span>Regras</span><small class="small-line">do SUS</small></button></div><div class="start-utility"><button class="manual-link" data-action="manual"><span aria-hidden="true">?</span> Como jogar</button><button class="manual-link install-link" data-pwa="install"><span aria-hidden="true">↓</span> Instalar jogo</button></div><div class="pwa-status" data-pwa-status hidden role="status"></div><button class="manual-link update-link" data-pwa="update" hidden>Atualizar jogo</button></div><footer class="start-institutions" aria-label="Identidade institucional"><img class="brand-prefeitura" src="assets/logo-prefeitura.webp" width="289" height="174" alt="Prefeitura Municipal de Vitória do Mearim"><span class="brand-divider" aria-hidden="true"></span><img class="brand-semus" src="assets/logo-semus.webp" width="1973" height="797" alt="SEMUS — Secretaria Municipal de Saúde de Vitória do Mearim"></footer><p class="start-note">Cidade fictícia · Jogo educativo</p></section>'
+ view.innerHTML=`<section class="home-jornada">
+  <div class="home-hero">
+    <img class="home-art" src="assets/abertura.webp" alt="Cidadão de camisa amarela e agente de saúde de camisa branca e colete azul, em uma cidade ilustrada" width="1024" height="1536" fetchpriority="high">
+    <div class="home-title">
+      <h1>Jornada<span>do SUS</span></h1>
+      <span class="home-ribbon" aria-hidden="true"><i></i><i></i></span>
+    </div>
+  </div>
+  <div class="home-controls">
+    <div class="home-main-actions">
+      <button class="home-play" data-nav="map">Jogar <span class="home-triangle" aria-hidden="true"></span></button>
+      <div class="home-secondary">
+        <button class="home-mode" data-nav="quiz"><span class="home-mode-icon cap-icon" aria-hidden="true"></span><span>Quiz</span></button>
+        <button class="home-mode" data-nav="rules"><span class="home-mode-icon cross-icon" aria-hidden="true"></span><span>Regras<br>do SUS</span></button>
+      </div>
+      <div class="home-utilities">
+        <button class="home-link" data-action="manual"><span class="home-help-icon" aria-hidden="true">?</span>Como jogar</button>
+        <button class="home-link" data-pwa="install"><span class="home-download-icon" aria-hidden="true">↓</span>Instalar jogo</button>
+      </div>
+      <div class="home-offline" data-pwa-status hidden role="status"></div>
+      <button class="home-update" data-pwa="update" hidden>Atualizar jogo</button>
+    </div>
+  </div>
+  <footer class="home-institutions" aria-label="Identidade institucional">
+    <div class="home-brands"><img class="home-prefeitura" src="assets/logo-prefeitura.webp" width="289" height="174" alt="Prefeitura Municipal de Vitória do Mearim"><span class="home-brand-divider" aria-hidden="true"></span><img class="home-semus" src="assets/logo-semus.webp" width="1973" height="797" alt="SEMUS — Secretaria Municipal de Saúde de Vitória do Mearim"></div>
+    <p>Cidade fictícia · Jogo educativo</p>
+  </footer>
+ </section>`
 }
 function rolePicker(){
  view.innerHTML=activity('<h1 class="activity-title">Quem você quer ser?</h1><div class="profile-grid">'+Object.entries(profiles).map(([id,p])=>'<button class="profile-card '+id+'" data-role="'+id+'"><div class="profile-art">'+sprite(id)+'</div><div class="profile-copy"><h2>'+p.name+'</h2><p>'+p.description+'</p><span class="profile-progress">'+DATA.profiles[id].map.length+' de '+p.content.missions.length+' missões · '+DATA.profiles[id].quiz.length+' de '+p.content.quiz.length+' perguntas</span><span class="profile-cta">Escolher →</span></div></button>').join('')+'</div><p class="role-note">Cada perfil tem suas próprias missões e perguntas. O progresso é individual e não exige cadastro.</p>')
