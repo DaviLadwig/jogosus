@@ -1,6 +1,13 @@
-JORNADA DO SUS — VERSÃO 0.7 JORNADA
+JORNADA DO SUS — VERSÃO 0.7.1 ROSTOS
 
-NOVIDADES DA VERSÃO 0.7
+NOVIDADES DA VERSÃO 0.7.1
+- A ilustração da tela inicial agora apresenta os dois mascotes com
+  rostos e expressões amigáveis. A composição, o uniforme e as marcas
+  institucionais foram preservados. Os sprites das demais telas não
+  foram alterados.
+- Cache PWA atualizado (0.7.1), com o mesmo armazenamento de progresso.
+
+NOVIDADES MANTIDAS DA VERSÃO 0.7
 - Nova abertura, baseada no modelo Jornada aprovado: cidade ensolarada,
   personagens em destaque, botão Jogar azul, controles claros e faixa
   institucional no rodapé.
@@ -31,7 +38,7 @@ NOVIDADES MANTIDAS DA VERSÃO 0.6
   preservados. Nenhum banco de dados ou painel administrativo foi adicionado.
 
 COMO PUBLICAR NA VERCEL
-1. Extraia o ZIP e abra a pasta JornadaSUS_V0.7_Jornada.
+1. Extraia o ZIP e abra a pasta JornadaSUS_V0.7.1_Rostos.
 2. Substitua os arquivos da versão anterior no repositório GitHub,
    mantendo index.html, manifest.webmanifest, service-worker.js e a pasta
    assets na raiz. Os antigos ícones icon-*.png não são mais utilizados.
@@ -93,7 +100,7 @@ A instalação e as atualizações necessitam de internet e contexto seguro
   python -m http.server 8000
 e abra http://localhost:8000. Abrir index.html como arquivo local permite
 jogar, mas não habilita a instalação PWA.
-A cada nova versão, altere VERSION no service-worker.js (agora 0.7.0)
+A cada nova versão, altere VERSION no service-worker.js (agora 0.7.1)
 e revise ASSETS. O cache da versão anterior é removido na ativação da nova.
 
 ARQUIVOS

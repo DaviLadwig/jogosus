@@ -1,6 +1,6 @@
 /* Atualize VERSION a cada entrega que alterar o jogo, para substituir o cache completo. */
 'use strict';
-const VERSION = '0.7.0';
+const VERSION = '0.7.1';
 const PREFIX = 'jornada-sus-shell:';
 const CACHE = PREFIX + self.registration.scope + ':' + VERSION;
 const ASSETS = [
