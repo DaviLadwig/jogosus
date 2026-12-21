@@ -1,14 +1,55 @@
-JORNADA DO SUS — VERSÃO 0.4.1 IDENTIDADE
+JORNADA DO SUS — VERSÃO 0.5 PWA
 
-COMO EXECUTAR
+COMO PUBLICAR NA VERCEL
 1. Extraia completamente o ZIP.
-2. Abra a pasta JornadaSUS_V0.4.1_Identidade.
-3. Abra index.html no Chrome, Edge ou Firefox atualizado.
-4. Para testar no celular, publique todos os arquivos em um servidor web
-   estático de teste ou use o modo responsivo do navegador.
-5. A engrenagem da tela inicial permite reiniciar o progresso.
+2. Abra a pasta JornadaSUS_V0.5_PWA.
+3. Substitua os arquivos da versão anterior no repositório GitHub,
+   mantendo index.html, manifest.webmanifest e service-worker.js na raiz.
+4. Confirme que a Vercel está apontando para essa raiz. O arquivo
+   vercel.json define a configuração estática (Other, sem build ou dependências).
+5. Faça o deploy e abra o endereço HTTPS gerado.
+6. Aguarde o indicador "Disponível offline" na tela inicial.
+
+COMO INSTALAR
+Android: abra no Chrome, toque em "Instalar jogo" e confirme, quando
+a instalação for oferecida. Se não aparecer, abra o menu do navegador
+e procure Instalar app ou Adicionar à tela inicial.
+iPhone/iPad: abra no Safari, toque em Compartilhar > Adicionar à Tela
+de Início e confirme. Se aparecer Abrir como App da Web, mantenha ativado.
+Windows/desktop: Chrome ou Edge podem oferecer instalação pela barra de
+endereço, pelo menu do navegador ou pelo botão dentro do jogo.
+A instalação depende do navegador, sistema e configurações do dispositivo.
+O aplicativo é uma PWA, não um APK nem um aplicativo publicado em loja.
+
+TESTE OFFLINE
+Após o primeiro carregamento completo e o indicador Disponível offline,
+abra novamente o jogo com o modo avião ligado. As atividades, o mapa,
+as imagens e os dois perfis devem permanecer disponíveis. Links externos
+das referências oficiais requerem internet. Limpeza de dados do navegador,
+desinstalação ou políticas de armazenamento do aparelho podem apagar os
+arquivos cacheados. O progresso permanece local, sem conta ou sincronização.
+
+TESTE LOCAL
+Abrir index.html diretamente permite jogar, mas não instalar o PWA.
+Para testar o service worker no próprio computador, use um servidor local:
+  python -m http.server 8000
+e visite http://localhost:8000. Para telefones e tablets reais, prefira
+o endereço HTTPS da Vercel; IP de rede em HTTP comum não é contexto seguro
+para service workers. O jogo funciona em navegador mesmo sem instalação.
+
+ATUALIZAÇÕES
+A cada nova entrega, altere VERSION no service-worker.js (atualmente 0.5.0)
+e confira a lista ASSETS se houver novos arquivos. O cache da versão anterior
+é removido somente na ativação da nova. A atualização pode ser aplicada pelo
+botão "Atualizar jogo" na abertura ou ao fechar as abas anteriores. A primeira
+instalação e novas versões requerem internet. Não é necessário limpar todo o
+armazenamento local ao atualizar; mantenha a mesma URL para preservar o progresso.
 
 O QUE HÁ DE NOVO
+- V0.5: aplicativo web progressivo (PWA), manifest, ícones de instalação
+  com versão maskable, cache integral dos arquivos e atualização versionada.
+- Layout tablet de 600 a 1199 px e tablets touch até 1400 px, em retrato e
+  paisagem, com elementos maiores (textos, botões, destinos, avatares).
 - V0.4.1: marcas da Prefeitura e da SEMUS na tela inicial, com layout
   responsivo e SEMUS branca para contraste.
 - Avatares originais estilizados sem feições: cidadão e agente público.
@@ -67,12 +108,17 @@ conteudo.js      Conteúdo educativo do cidadão e serviços
 agentes.js       Conteúdo educativo dos agentes públicos
 mapa.js          Grafo de rotas, interação, câmera e avatares
 app.js           Tutorial, perfis, missões, quiz, casos, regras e pontos
-assets/          Artes originais em WebP (cidade, avatares e veículos)
+assets/          Artes originais em WebP, marcas e ícones PNG
+manifest.webmanifest Configuração de instalação e ícones
+service-worker.js    Cache offline e atualização
+pwa.js               Instalação, instruções e status de atualização
+vercel.json          Configuração de deploy estático e cache HTTP
 
 SEM BACKEND
 HTML, CSS, JavaScript e Canvas 2D nativos. Sem banco, painel administrativo,
 bibliotecas/CDNs externas, login, ou APK nesta etapa.
-Funciona localmente sem conexão, exceto ao abrir referências oficiais.
+Funciona sem conexão após carregar o cache integral, exceto ao abrir
+referências oficiais. O progresso continua no mesmo armazenamento local.
 
 VALIDAÇÃO TÉCNICA
 Sintaxe JavaScript verificada. Testados 81 pares de rotas, interpolação,
@@ -80,8 +126,9 @@ seleção dos serviços, tutorial, fluxos dos dois perfis, pontuação e reset
 com DOM simulado. Testada a renderização Canvas da rota e a câmera.
 Na V0.4.1, verificados os arquivos originais das marcas, a presença apenas
 na abertura e o retorno à tela inicial por navegador simulado.
-A interface completa, o layout responsivo e as animações CSS ainda precisam
-ser conferidos em navegador real e dispositivos móveis.
+Na V0.5, testes simulados de cache offline e atualização foram executados.
+Manifest, ícones, caminhos dos arquivos e sintaxe também foram verificados. A interface responsiva, as animações e a instalação ainda
+precisam de validação final em navegador real e dispositivos móveis.
 
 CONTEÚDO EDUCATIVO
 Os cenários são demonstrativos e não substituem avaliação profissional.
