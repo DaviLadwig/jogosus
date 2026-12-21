@@ -1,138 +1,118 @@
-JORNADA DO SUS — VERSÃO 0.5 PWA
+JORNADA DO SUS — VERSÃO 0.6 QUIZ
+
+NOVIDADES DA VERSÃO 0.6
+- Quiz ampliado: 30 perguntas para cada perfil (60 no total).
+- Questões sobre SUS, direitos, Atenção Primária, vacinação, saúde bucal,
+  urgência, saúde mental, regulação, participação social, ACS, ACE, PSE,
+  acolhimento, sigilo e trabalho em equipe.
+- O simulador de casos deixou de existir como modo separado. Suas situações
+  educativas foram adaptadas às perguntas 9 a 14 de cada perfil.
+- A tela inicial mantém a jornada no mapa, o quiz, as regras e o tutorial.
+- Revisão de ortografia, gramática, terminologia e clareza dos enunciados,
+  alternativas, explicações, missões, botões, tutorial e regras do SUS.
+- Os dois prédios de atenção primária no mapa são identificados como UBS.
+  Nas missões que pedem uma UBS, ambos são aceitos. A lista de destinos
+  apresenta uma única opção UBS. Os dois prédios e suas rotas foram mantidos.
+- O ícone enviado pelo solicitante foi redimensionado para o PWA, a aba do
+  navegador e a tela de início; há uma versão maskable com área de proteção.
+- O layout responsivo para celulares e tablets, as marcas institucionais,
+  o cenário ilustrado e os avatares animados das versões anteriores foram
+  preservados. Nenhum banco de dados ou painel administrativo foi adicionado.
 
 COMO PUBLICAR NA VERCEL
-1. Extraia completamente o ZIP.
-2. Abra a pasta JornadaSUS_V0.5_PWA.
-3. Substitua os arquivos da versão anterior no repositório GitHub,
-   mantendo index.html, manifest.webmanifest e service-worker.js na raiz.
-4. Confirme que a Vercel está apontando para essa raiz. O arquivo
-   vercel.json define a configuração estática (Other, sem build ou dependências).
-5. Faça o deploy e abra o endereço HTTPS gerado.
-6. Aguarde o indicador "Disponível offline" na tela inicial.
+1. Extraia o ZIP e abra a pasta JornadaSUS_V0.6_Quiz.
+2. Substitua os arquivos da versão anterior no repositório GitHub,
+   mantendo index.html, manifest.webmanifest, service-worker.js e a pasta
+   assets na raiz. Os antigos ícones icon-*.png não são mais utilizados.
+3. O arquivo vercel.json define a configuração estática (Other, sem build
+   ou instalação de dependências). Confirme a raiz do projeto.
+4. Faça o deploy no mesmo endereço HTTPS para preservar o progresso.
+5. Aguarde a preparação offline. Se a versão anterior ainda estiver aberta,
+   use "Atualizar jogo" quando a opção aparecer ou feche todas as abas e
+   reabra o aplicativo com internet.
 
-COMO INSTALAR
-Android: abra no Chrome, toque em "Instalar jogo" e confirme, quando
-a instalação for oferecida. Se não aparecer, abra o menu do navegador
-e procure Instalar app ou Adicionar à tela inicial.
-iPhone/iPad: abra no Safari, toque em Compartilhar > Adicionar à Tela
-de Início e confirme. Se aparecer Abrir como App da Web, mantenha ativado.
-Windows/desktop: Chrome ou Edge podem oferecer instalação pela barra de
-endereço, pelo menu do navegador ou pelo botão dentro do jogo.
-A instalação depende do navegador, sistema e configurações do dispositivo.
-O aplicativo é uma PWA, não um APK nem um aplicativo publicado em loja.
+INSTALAÇÃO
+- Android: abra no Chrome, toque em "Instalar jogo" e confirme quando o
+  navegador oferecer essa opção. Se necessário, use o menu do navegador.
+- iPhone/iPad: abra no Safari e toque em Compartilhar > Adicionar à Tela
+  de Início. Se aparecer "Abrir como App da Web", mantenha a opção ativada.
+- Windows: Chrome e Edge podem oferecer a instalação na barra de endereços
+  ou no menu, conforme a versão e as configurações.
+A disponibilidade depende do aparelho e do navegador. É uma PWA, não um APK.
+O sistema operacional pode demorar a atualizar o ícone de um app já
+instalado. Evite apagar os dados do jogo: o progresso é armazenado localmente.
 
-TESTE OFFLINE
-Após o primeiro carregamento completo e o indicador Disponível offline,
-abra novamente o jogo com o modo avião ligado. As atividades, o mapa,
-as imagens e os dois perfis devem permanecer disponíveis. Links externos
-das referências oficiais requerem internet. Limpeza de dados do navegador,
-desinstalação ou políticas de armazenamento do aparelho podem apagar os
-arquivos cacheados. O progresso permanece local, sem conta ou sincronização.
+CONTEÚDO E PONTUAÇÃO
+Cada perfil (Cidadão e Agente público) tem cinco missões no mapa e
+30 perguntas, todas com quatro alternativas e explicação.
+São 10 missões e 60 perguntas no total. As regras do SUS são compartilhadas.
+O perfil agente público tem foco inicial no ACS, orientação, acolhimento,
+vigilância e articulação da rede. Não representa todos os cargos.
+Cada missão correta ou questão acertada pela primeira vez vale 10 pontos.
+Uma resposta incorreta não dá pontos, mas é possível conquistá-los ao
+acertar no replay. Não há pontos duplicados por resposta ou missão.
+Pontuação máxima: 350 pontos por perfil.
 
-TESTE LOCAL
-Abrir index.html diretamente permite jogar, mas não instalar o PWA.
-Para testar o service worker no próprio computador, use um servidor local:
+A V0.6 utiliza o armazenamento "jornada-sus-v0.6". Na mesma origem
+(endereço do jogo), tenta migrar as primeiras oito perguntas, as missões
+e os pontos já conquistados a partir das versões 0.4/0.5.
+Os créditos dos antigos casos são transferidos às seis perguntas adaptadas
+do quiz. Isso preserva os pontos anteriores sem contar duas vezes a mesma
+atividade. O jogador responde às seis perguntas incorporadas normalmente.
+As respostas do antigo simulador não aparecem como etapas já respondidas.
+O progresso não é sincronizado entre aparelhos. Caso o armazenamento do
+navegador seja limpo, os dados podem ser perdidos. A opção Reiniciar limpa
+o progresso dos dois perfis, inclusive as chaves antigas do jogo.
+
+CIDADE E IDENTIDADE
+Cidade fictícia ilustrada de 1536 x 1024, com ruas, animações, zoom,
+dois prédios UBS, escola, CAPS, hospital, Farmácia Municipal, Regulação,
+SAMU e residência. A residência é selecionável também pelo agente. O mapa
+não é georreferenciado e não reproduz fielmente Vitória do Mearim.
+O jogo tem aparência 3D, mas funciona como cenário 2D.
+As marcas fornecidas da Prefeitura e da SEMUS continuam na abertura,
+com a SEMUS exibida em branco por meio de CSS.
+
+OFFLINE E ATUALIZAÇÃO
+Após o primeiro carregamento completo e a indicação "Disponível offline",
+o jogo deve abrir sem internet, inclusive mapa, quiz e regras.
+Links externos das referências oficiais requerem internet.
+A instalação e as atualizações necessitam de internet e contexto seguro
+(HTTPS ou localhost). Para testar localmente em um computador:
   python -m http.server 8000
-e visite http://localhost:8000. Para telefones e tablets reais, prefira
-o endereço HTTPS da Vercel; IP de rede em HTTP comum não é contexto seguro
-para service workers. O jogo funciona em navegador mesmo sem instalação.
-
-ATUALIZAÇÕES
-A cada nova entrega, altere VERSION no service-worker.js (atualmente 0.5.0)
-e confira a lista ASSETS se houver novos arquivos. O cache da versão anterior
-é removido somente na ativação da nova. A atualização pode ser aplicada pelo
-botão "Atualizar jogo" na abertura ou ao fechar as abas anteriores. A primeira
-instalação e novas versões requerem internet. Não é necessário limpar todo o
-armazenamento local ao atualizar; mantenha a mesma URL para preservar o progresso.
-
-O QUE HÁ DE NOVO
-- V0.5: aplicativo web progressivo (PWA), manifest, ícones de instalação
-  com versão maskable, cache integral dos arquivos e atualização versionada.
-- Layout tablet de 600 a 1199 px e tablets touch até 1400 px, em retrato e
-  paisagem, com elementos maiores (textos, botões, destinos, avatares).
-- V0.4.1: marcas da Prefeitura e da SEMUS na tela inicial, com layout
-  responsivo e SEMUS branca para contraste.
-- Avatares originais estilizados sem feições: cidadão e agente público.
-- Quatro poses de caminhada para cada personagem, animadas enquanto
-  percorrem as ruas, com espelhamento conforme a direção.
-- Cidade ilustrada preservada, com carros em movimento, pássaros,
-  reflexos do rio, rota animada e câmera que acompanha o personagem.
-- Manual/tutorial interativo ao selecionar o perfil pela primeira vez,
-  com exercício inicial sem pontuação. Pode ser pulado ou repetido.
-- Dois perfis jogáveis: cidadão e agente público, com missões, quiz,
-  casos e progresso independentes.
-- O perfil de agente público tem foco inicial em ACS, orientação,
-  atendimento e articulação da rede; não representa todos os cargos.
-- Respeito à preferência de movimento reduzido do dispositivo.
-
-DIREÇÃO VISUAL
-Tela inicial de jogo, sem menu lateral, barra de navegação inferior,
-dashboard ou painel administrativo. Durante o jogo, apenas os controles
-necessários, incluindo voltar e pontuação.
-Paleta inspirada no recorte da bandeira municipal apresentado: vermelho,
-amarelo e azul. As marcas da Prefeitura de Vitória do Mearim e da SEMUS fornecidas pelo
-solicitante aparecem na abertura. A SEMUS é exibida em branco via CSS,
-com o arquivo original preservado.
-
-CIDADE INTERATIVA
-- Arte original em alta resolução (1536 x 1024), preservada da V0.3.
-- Oito serviços identificados: UBS rural, UBS da sede, escola, CAPS,
-  hospital, farmácia, regulação e base SAMU, além da residência.
-- Clique nos prédios, nos rótulos ou nos atalhos de serviços.
-- No perfil agente, também é possível selecionar a residência.
-- Caminhos seguem um grafo desenhado sobre as ruas da ilustração.
-- Arraste a cidade para explorar. Controles de zoom, visão geral e
-  centralização do personagem. No telefone, o arraste é por rolagem
-  nativa de toque; no computador, também funciona com o mouse.
-- A cidade é fictícia. Não é um mapa georreferenciado nem uma reprodução
-  fiel de Vitória do Mearim. As ruas e as unidades são ilustrativas.
-- A arte é 2D com aparência 3D; não é um cenário 3D navegável.
-  Os demais movimentos no cenário são decorativos.
-
-CONTEÚDO
-Cada perfil tem cinco missões, oito perguntas de quiz e três casos
-com duas decisões cada. São dez missões, dezesseis perguntas e seis
-casos no total. As regras do SUS são compartilhadas, com referências
-educativas adicionais para agentes.
-As respostas geram feedback educativo. O máximo é 190 pontos por perfil.
-O progresso fica no armazenamento local do navegador, sem envio de dados.
-Repetir não duplica os pontos da primeira tentativa.
-O progresso anterior do cidadão pode ser migrado se o armazenamento
-da versão anterior estiver acessível na mesma origem. A disponibilidade
-pode variar por navegador ou URL, especialmente em arquivos locais.
+e abra http://localhost:8000. Abrir index.html como arquivo local permite
+jogar, mas não habilita a instalação PWA.
+A cada nova versão, altere VERSION no service-worker.js (agora 0.6.0)
+e revise ASSETS. O cache da versão anterior é removido na ativação da nova.
 
 ARQUIVOS
-index.html       Interface do jogo
-styles.css       Paleta, animações e aparência responsiva
-conteudo.js      Conteúdo educativo do cidadão e serviços
-agentes.js       Conteúdo educativo dos agentes públicos
-mapa.js          Grafo de rotas, interação, câmera e avatares
-app.js           Tutorial, perfis, missões, quiz, casos, regras e pontos
-assets/          Artes originais em WebP, marcas e ícones PNG
-manifest.webmanifest Configuração de instalação e ícones
-service-worker.js    Cache offline e atualização
-pwa.js               Instalação, instruções e status de atualização
-vercel.json          Configuração de deploy estático e cache HTTP
+index.html           Interface do jogo e PWA
+styles.css           Layout, animações e adaptação a tablets
+conteudo.js          Missões e 30 perguntas do cidadão; princípios e locais
+agentes.js           Missões e 30 perguntas do agente público
+mapa.js              Rotas, avatar, câmera e interação
+app.js               Navegação, tutorial, quiz, pontuação e migração
+pwa.js               Controles de instalação e atualização
+manifest.webmanifest Aplicativo instalável e ícones
+service-worker.js    Cache offline com versão
+vercel.json          Deploy estático e cache HTTP
+assets/              Artes, marcas e novos ícones PNG
 
-SEM BACKEND
-HTML, CSS, JavaScript e Canvas 2D nativos. Sem banco, painel administrativo,
-bibliotecas/CDNs externas, login, ou APK nesta etapa.
-Funciona sem conexão após carregar o cache integral, exceto ao abrir
-referências oficiais. O progresso continua no mesmo armazenamento local.
+VALIDAÇÃO
+Testes simulados de navegação, das 60 perguntas, das 10 missões,
+dos 81 pares de rotas, migração, aceitação dos dois prédios UBS,
+pontuação, repetição sem duplicação e persistência foram executados.
+A sintaxe JavaScript, as referências e as dimensões dos ícones foram
+verificadas. A interface responsiva, instalação e ícone em aparelhos
+reais ainda precisam de conferência.
 
-VALIDAÇÃO TÉCNICA
-Sintaxe JavaScript verificada. Testados 81 pares de rotas, interpolação,
-seleção dos serviços, tutorial, fluxos dos dois perfis, pontuação e reset
-com DOM simulado. Testada a renderização Canvas da rota e a câmera.
-Na V0.4.1, verificados os arquivos originais das marcas, a presença apenas
-na abertura e o retorno à tela inicial por navegador simulado.
-Na V0.5, testes simulados de cache offline e atualização foram executados.
-Manifest, ícones, caminhos dos arquivos e sintaxe também foram verificados. A interface responsiva, as animações e a instalação ainda
-precisam de validação final em navegador real e dispositivos móveis.
-
-CONTEÚDO EDUCATIVO
-Os cenários são demonstrativos e não substituem avaliação profissional.
-Antes de publicação, validar serviços e fluxos com equipe de saúde e
-gestão municipal. As cores de Manchester são apenas exemplos educativos;
-não servem para autoavaliação ou classificação clínica.
-Referências oficiais do Ministério da Saúde estão no módulo Regras do SUS.
+REFERÊNCIAS EDUCATIVAS
+Ministério da Saúde — SUS, Atenção Primária, Saúde Bucal, ACS, ACE,
+CAPS, PSE, Regulação do Acesso, SAMU 192, Assistência Farmacêutica,
+Ouvidoria-Geral do SUS; Carta dos Direitos e Deveres da Pessoa Usuária
+da Saúde, aprovada pela Resolução CNS nº 553/2017. Os links estão na seção
+de regras do jogo. O Protocolo de Manchester é apenas um exemplo de
+classificação de risco, sem avaliação automática de sintomas.
+Os cenários são ilustrativos e não substituem a avaliação profissional.
+Validar conteúdo, serviços e fluxos locais com a equipe municipal
+de saúde antes do lançamento institucional.

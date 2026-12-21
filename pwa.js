@@ -35,9 +35,9 @@
 
   function explain() {
     let text;
-    if (!window.isSecureContext || location.protocol === 'file:') text = 'Para instalar, abra a versão publicada em HTTPS (por exemplo, na Vercel). Arquivos abertos diretamente da pasta não permitem instalação offline.';
+    if (!window.isSecureContext || location.protocol === 'file:') text = 'Para instalar, abra a versão publicada em HTTPS (por exemplo, na Vercel). Arquivos abertos diretamente da pasta não permitem a instalação da PWA.';
     else if (isIOS) text = 'No Safari, toque no botão Compartilhar, escolha “Adicionar à Tela de Início” (se necessário, role a lista) e confirme. Se aparecer “Abrir como App da Web”, mantenha essa opção ativada.';
-    else text = 'No Chrome ou Edge, abra o menu do navegador (⋮ ou …) e procure “Instalar app”, “Instalar Jornada do SUS” ou “Adicionar à tela inicial”. Se a opção não aparecer, aguarde o carregamento e verifique se seu navegador aceita aplicativos web.';
+    else text = 'No Chrome ou Edge, abra o menu do navegador (⋮ ou …) e procure “Instalar app”, “Instalar Jornada do SUS” ou “Adicionar à Tela de Início”. Se a opção não aparecer, aguarde o carregamento e verifique se seu navegador aceita aplicativos web.';
     message.textContent = text;
     if (typeof dialog.showModal === 'function') { if (!dialog.open) dialog.showModal(); }
     else window.alert(text);

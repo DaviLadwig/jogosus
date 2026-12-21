@@ -1,6 +1,6 @@
 /* Atualize VERSION a cada entrega que alterar o jogo, para substituir o cache completo. */
 'use strict';
-const VERSION = '0.5.0';
+const VERSION = '0.6.0';
 const PREFIX = 'jornada-sus-shell:';
 const CACHE = PREFIX + self.registration.scope + ':' + VERSION;
 const ASSETS = [
@@ -8,9 +8,9 @@ const ASSETS = [
   './mapa.js', './app.js', './pwa.js', './manifest.webmanifest',
   './assets/cidade.webp', './assets/avatares.webp', './assets/veiculos.webp',
   './assets/logo-prefeitura.webp', './assets/logo-semus.webp',
-  './assets/icons/icon-192.png', './assets/icons/icon-512.png',
-  './assets/icons/icon-maskable-512.png', './assets/icons/icon-180.png',
-  './assets/icons/icon-32.png'
+  './assets/icons/jornada-192.png', './assets/icons/jornada-512.png',
+  './assets/icons/jornada-maskable-512.png', './assets/icons/jornada-180.png',
+  './assets/icons/jornada-32.png'
 ];
 const URLS = new Set(ASSETS.map(path => new URL(path, self.registration.scope).href));
 const HOME = new URL('./index.html', self.registration.scope).href;
