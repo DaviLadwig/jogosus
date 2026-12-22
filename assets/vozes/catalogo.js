@@ -1,7 +1,56 @@
 /* Gerado por ferramentas/gerar-vozes.cjs. Sem credenciais. */
 globalThis.JORNADA_AUDIO_HD = {
-  "revision": "d30380a8208f39b1",
+  "revision": "298f72f30235cca0",
   "entries": {
+    "caps/apresentacao": {
+      "path": "assets/vozes/caps/apresentacao-e6c8fe95afd1650ae70f.mp3",
+      "text": "Oi! Meu nome é Camila e faço parte da equipe psicossocial. Seja bem-vindo ao CAPS! Aqui trabalhamos com acolhimento, respeito e saúde mental. Fique à vontade para conversar comigo.",
+      "voice": "Leda",
+      "sourceHash": "c2e604e1938f2aa507d37f00d0392af6d524f0d8dfa3426f4c1812d56fd7c6b5",
+      "audioHash": "a32cc57d4c29be4371544c7da5a8c26c3c76665b08f96747f040feeaa6a8581d"
+    },
+    "caps/resposta-01": {
+      "path": "assets/vozes/caps/resposta-01-cb7680c82c62cf269135.mp3",
+      "text": "O Centro de Atenção Psicossocial é um serviço comunitário do SUS que oferece cuidado em saúde mental, com equipe multiprofissional e articulação com a rede de saúde.",
+      "voice": "Leda",
+      "sourceHash": "98fbdea92875fa688ca5b1a7e1ea924e36c5aa53c694f9656bbc62f2d4db939c",
+      "audioHash": "706dcf03d2252123f8b6e726a12b7cbe4cfc2baf680477a6a63e03ddab68c24e"
+    },
+    "caps/resposta-02": {
+      "path": "assets/vozes/caps/resposta-02-ccbfcd43094ed965edeb.mp3",
+      "text": "Os CAPS atendem pessoas com necessidades de cuidado em saúde mental, inclusive relacionadas ao uso prejudicial de álcool e outras drogas, de acordo com a modalidade e a avaliação da equipe.",
+      "voice": "Leda",
+      "sourceHash": "f136d9e7ea589be2446d53f625c6752b54cc4bc8ef5da089bec94fcc32b4c4dd",
+      "audioHash": "86d0cafeb1e7b3d2053c74601a75e84e0498c467a4dced5a848767850f35f64c"
+    },
+    "caps/resposta-03": {
+      "path": "assets/vozes/caps/resposta-03-61145ddf757df2fa2dbb.mp3",
+      "text": "O CAPS é um serviço de porta aberta para o primeiro acolhimento. A pessoa também pode chegar por encaminhamento da UBS ou de outros serviços. Informe-se sobre a modalidade e a organização local.",
+      "voice": "Leda",
+      "sourceHash": "7de1c1525664ea2ddc0a949b45eb35d6417453195420a24c307c244a258c33f4",
+      "audioHash": "56f18291e30c03fd5db16081b442608daf218bc8e465c00f4f00818648d7a94a"
+    },
+    "caps/resposta-04": {
+      "path": "assets/vozes/caps/resposta-04-65e720ac85e6b2c1a59a.mp3",
+      "text": "A equipe escuta a pessoa, compreende suas necessidades e avalia qual cuidado é adequado. O plano de cuidado é construído com a pessoa e pode envolver outros serviços.",
+      "voice": "Leda",
+      "sourceHash": "3180dab34ab06cdab942e79c451a6ddc97a768af28ee8db7c0aa29dbebd81bc3",
+      "audioHash": "c92faed4e7314af3665888607b4e0b331eb7cca0ab29730671489e3c32212702"
+    },
+    "caps/resposta-05": {
+      "path": "assets/vozes/caps/resposta-05-e3a8fe5c10015c1a4aff.mp3",
+      "text": "Sim, quando adequado ao cuidado e respeitando a privacidade, a autonomia e os direitos da pessoa. A equipe pode orientar familiares e pessoas de apoio.",
+      "voice": "Leda",
+      "sourceHash": "a431c29c0581a8f7ee28017665fe49a1a9d3cfa7bc7cd1472a8071e791ae80ed",
+      "audioHash": "706d1fa7c0386f3b11acfdb9d0b5931e3e9e4729619d7eab92227dac91dc9a74"
+    },
+    "caps/resposta-06": {
+      "path": "assets/vozes/caps/resposta-06-19b04094103e6c309d3b.mp3",
+      "text": "Em uma situação real de risco imediato à vida ou à segurança, procure atendimento de urgência ou ligue para o SAMU, no número 192. A equipe avaliará o atendimento necessário.",
+      "voice": "Leda",
+      "sourceHash": "2b1862733e2f834b1c5d3c56563a4001ad794f6821c26b4698ffcb81e89b4bc5",
+      "audioHash": "df57fdc21e5d0bc21c4df2487351251d55641810aaf749ce88a7ac0f3d6f1ae1"
+    },
     "hospital/apresentacao": {
       "path": "assets/vozes/hospital/apresentacao-86eee3f4c84665d8b198.mp3",
       "text": "Olá! Eu sou Mariana, enfermeira do acolhimento. Bem-vindo ao hospital! Vou explicar como acontece o acolhimento e por que cada pessoa tem uma prioridade de atendimento.",
@@ -29,6 +78,55 @@ globalThis.JORNADA_AUDIO_HD = {
       "voice": "Kore",
       "sourceHash": "d8a550ec603dbb3655677bb049c4ca6f81e2af134c949b33e00e31e72c0b2bb1",
       "audioHash": "b32a483bf95881376045137985a830d00a0a78bcfd96730e723418d4a9aacfd5"
+    },
+    "hospital/resposta-04": {
+      "path": "assets/vozes/hospital/resposta-04-7248d11044fa51a013ad.mp3",
+      "text": "Avise imediatamente a equipe do serviço. A classificação de risco pode ser reavaliada quando a condição da pessoa muda.",
+      "voice": "Kore",
+      "sourceHash": "8d3909f3c1738193313878c60b618307b859767d8014c9b7265f2b92bea82949",
+      "audioHash": "d492d491e06476e33cb9a61b35a43f34d83bad62c3c812b22678ac8a8dcbd7ba"
+    },
+    "hospital/resposta-05": {
+      "path": "assets/vozes/hospital/resposta-05-da0ed65c537d4cd21716.mp3",
+      "text": "Esses podem ser sinais de uma emergência. Em uma situação real, ligue imediatamente para o SAMU, no número 192, e siga as orientações da equipe. O jogo não realiza triagem.",
+      "voice": "Kore",
+      "sourceHash": "3be9db188e5aa38bcb7dc96dfc2dc74405bcbeab3c59789fb691b289e4c6def7",
+      "audioHash": "605f9ae4075b0bb45c2f311feb2e164b944b8fe0aa01ce08ce209603d751cf28"
+    },
+    "hospital/resposta-06": {
+      "path": "assets/vozes/hospital/resposta-06-d08ba72ba94673545314.mp3",
+      "text": "Siga as orientações recebidas na alta. A UBS de referência pode ajudar na continuidade do cuidado e na articulação com outros serviços da rede.",
+      "voice": "Kore",
+      "sourceHash": "982e823725a5d93985a34f085010edfc07dc1951dce15a92ffc0dcb2f5c003a5",
+      "audioHash": "fbc190ed72b4767aa4118ec7a23bd612752dd6b361d5cf8b8c4e343e053f2107"
+    },
+    "pharmacy/apresentacao": {
+      "path": "assets/vozes/pharmacy/apresentacao-c148842e0bf575501d69.mp3",
+      "text": "Olá! Eu sou Rafael, farmacêutico. Bem-vindo à Farmácia Municipal! Meu trabalho é orientar você sobre o acesso e o uso seguro dos medicamentos no SUS.",
+      "voice": "Charon",
+      "sourceHash": "6e905d16614108ba5d2fd07102d6439320a5058c3f16f85da80769df0c84c74f",
+      "audioHash": "b1d5981cc3e0af7f3f69a24049aa58c8ed90d041eb2d85bf30edba35b766935e"
+    },
+    "pharmacy/resposta-01": {
+      "path": "assets/vozes/pharmacy/resposta-01-e646d11ab95fd4045885.mp3",
+      "text": "A UBS ou a equipe de Assistência Farmacêutica pode orientar sobre o local de dispensação, a relação de medicamentos e os documentos exigidos. Alguns medicamentos têm fluxos específicos.",
+      "voice": "Charon",
+      "sourceHash": "646c7eb66bea92b376de1794a19fbf58b86b452642e0c10801155308eb474851",
+      "audioHash": "166de3dfa1d16e2503982690673e2ed6e4179305410ca64a0104ef8db34cb39d"
+    },
+    "pharmacy/resposta-02": {
+      "path": "assets/vozes/pharmacy/resposta-02-d301f47297c3f6db465c.mp3",
+      "text": "Leve a prescrição quando exigida e os documentos solicitados pelo serviço. A equipe pode explicar os requisitos e a validade da receita conforme o medicamento e o fluxo local.",
+      "voice": "Charon",
+      "sourceHash": "896a2632fb751ccc329c7a724b8a54c96790b94f2f1c05a486924593b4f842ed",
+      "audioHash": "b7a71d4a10e522e0b38bfd95655fd04f339c4a2883e7518077e9700f3fb1e9a5"
+    },
+    "pharmacy/resposta-03": {
+      "path": "assets/vozes/pharmacy/resposta-03-3e1e694f8549c9ca8ee8.mp3",
+      "text": "A dispensação depende das relações oficiais, dos critérios de acesso e da disponibilidade. Consulte a equipe responsável sobre o medicamento e as orientações aplicáveis.",
+      "voice": "Charon",
+      "sourceHash": "a91646599dc03f5d7bfc3e00dec37216e5783ab221efbd9229572d2a610f5d7b",
+      "audioHash": "311ae427a8e3adbdce26f0f37cb607fdbfe2fed0add6fb7fbc580cd77fd03a58"
     },
     "samu/apresentacao": {
       "path": "assets/vozes/samu/apresentacao-0b8cde8c30bbac0f4ec3.mp3",

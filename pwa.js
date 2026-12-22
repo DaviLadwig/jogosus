@@ -22,7 +22,7 @@
     if (status) {
       const text = ready ? (navigator.onLine ? 'Disponível offline' : 'Modo offline') :
         failed ? 'Conecte-se para preparar o modo offline' :
-        eligible ? 'Preparando acesso offline…' : '';
+          eligible ? 'Preparando acesso offline…' : '';
       status.hidden = !text;
       status.textContent = text;
     }
@@ -70,14 +70,14 @@
     }
     if (action === 'update' && registration?.waiting && navigator.onLine) {
       applying = true; sync();
-      try { registration.waiting.postMessage({type: 'ACTIVATE_UPDATE'}); }
+      try { registration.waiting.postMessage({ type: 'ACTIVATE_UPDATE' }); }
       catch { applying = false; sync(); }
     }
   });
 
   // O jogo recria o conteúdo de cada tela; atualiza o botão ao retornar à abertura.
   const observer = new MutationObserver(sync);
-  observer.observe(view, {childList: true});
+  observer.observe(view, { childList: true });
   sync();
 
   if (!eligible || location.protocol === 'file:') return;
@@ -98,7 +98,7 @@
       if (worker.state === 'redundant' && !sw.controller) { failed = true; sync(); }
     });
   }
-  sw.register('./service-worker.js', {scope: './', updateViaCache: 'none'}).then(reg => {
+  sw.register('./service-worker.js', { scope: './', updateViaCache: 'none' }).then(reg => {
     registration = reg;
     inspectUpdate();
     watch(reg.installing);
@@ -111,7 +111,7 @@
   });
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible' && navigator.onLine && registration) {
-      registration.update().catch(() => {});
+      registration.update().catch(() => { });
     }
   });
 })();
