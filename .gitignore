@@ -1,0 +1,17 @@
+# Nunca publique credenciais Gemini, arquivos de configuração ou tokens.
+.env
+.env.*
+*.pem
+*.key
+*credential*.json
+*credencial*.json
+*service-account*.json
+*service_account*.json
+application_default_credentials.json
+.gcloud/
+.venv/
+.vercel/
+node_modules/
+*.tmp
+
+.vozes-cache/

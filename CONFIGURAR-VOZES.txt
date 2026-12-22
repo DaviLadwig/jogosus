@@ -1,0 +1,117 @@
+JORNADA DO SUS — V0.11 — GEMINI TTS
+
+OBJETIVO
+Gerar as 45 falas uma vez pela API Gemini 3.8 Flash TTS e usar MP3 estáticos
+no jogo. Esta versão não contém os áudios reais ainda. O Gemini devolve WAV,
+e o gerador converte automaticamente para MP3 de 64 kbps.
+Não há API, chave, banco de dados, nem custo de síntese durante a reprodução.
+
+1. CRIAR A CHAVE (GOOGLE AI STUDIO)
+Abra https://aistudio.google.com/apikey com sua conta Google.
+Clique em criar chave de API e selecione/crie um projeto novo do AI Studio.
+Confira em https://aistudio.google.com/projects se o projeto está no Free Tier.
+NÃO vincule faturamento pago nem escolha o projeto Cloud com faturamento
+se quiser evitar cobranças. A API não informa ao nosso script se a chave é
+gratuita; é sua responsabilidade confirmar o nível antes de gerar.
+Pode haver verificação de dispositivo ou conta. Consulte:
+https://aistudio.google.com/rate-limit
+https://aistudio.google.com/docs/pricing#gemini-3.8-flash-tts
+
+Copie a chave apenas para uso local. Não mande por WhatsApp, chat, GitHub,
+Vercel ou arquivos do site. Não configure variáveis públicas na Vercel.
+
+2. PREPARAR O COMPUTADOR (UMA VEZ)
+Requer Node.js 20 ou superior, recomendado o LTS:
+https://nodejs.org/
+O conversor FFmpeg é necessário para transformar o WAV em MP3.
+No PowerShell, em Windows, se ainda não estiver instalado:
+  winget install --id Gyan.FFmpeg -e
+Se solicitado, confira os termos e confirme a instalação. Feche e reabra
+o terminal, então confira:
+  node --version
+  ffmpeg -version
+Alternativa manual: https://ffmpeg.org/download.html
+Instale uma distribuição com libmp3lame e configure o PATH.
+Não é necessário Google Cloud CLI, npm install, cartão ou backend.
+
+3. TESTAR UMA VOZ
+Extraia o ZIP completo (não execute de dentro do ZIP).
+Dê dois cliques em GERAR-VOZES.cmd.
+Escolha 1 — Testar a voz do André, cole a chave no prompt (entrada oculta).
+O gerador verifica o conversor antes de chamar a API e gera somente a
+apresentação do André. Confira o MP3 em assets/vozes/samu/ e ouça se o
+áudio tem pronúncia natural, fidelidade ao roteiro e voz adequada.
+Abra o jogo localmente para ver o funcionamento.
+
+4. COMPLETAR AS FALAS
+Execute GERAR-VOZES.cmd novamente e escolha 2 para as sete apresentações.
+Se as vozes estiverem boas, escolha 3 para completar as 45 falas.
+O catálogo é atualizado após cada áudio; os arquivos verificados são
+reutilizados. O gerador faz uma requisição por fala, sequencial, com
+intervalo mínimo entre inícios de chamadas (25 segundos).
+Se atingir a cota, ele para, sem novas tentativas automáticas. Aguarde a
+renovação da cota e execute novamente. Não crie chaves para contornar cotas.
+Não é necessário gerar tudo no mesmo dia. A opção 4 mostra a situação
+do catálogo sem gastar cota. Ao final, confirme "45 de 45 MP3 disponíveis".
+Caso uma conversão falhe depois da API, o WAV fica temporariamente na pasta
+.vozes-cache/ para nova conversão local sem nova chamada. Não publique essa
+pasta; ela é excluída do deploy e deve ficar local.
+
+PARA USAR O TERMINAL NO WINDOWS (ALTERNATIVA AO CMD)
+Abra PowerShell na pasta extraída.
+  $s = Read-Host "Chave Gemini" -AsSecureString
+  $env:GEMINI_API_KEY = [System.Net.NetworkCredential]::new("",$s).Password
+  node ferramentas/gerar-vozes.cjs --teste
+  node ferramentas/gerar-vozes.cjs --apresentacoes
+  node ferramentas/gerar-vozes.cjs --todos
+Depois, remova a variável desta sessão:
+  Remove-Item Env:GEMINI_API_KEY
+  $s.Dispose()
+Também é possível limitar a execução:
+  node ferramentas/gerar-vozes.cjs --todos --limite 5
+No macOS/Linux, use a variável GEMINI_API_KEY na sessão local e os
+mesmos comandos node. --planejar não exige chave nem FFmpeg.
+
+5. VOZES E REVISÃO
+Lucas (UBS)            Achird  | masculino, amigável
+Mariana (Hospital)     Kore    | feminino, sereno e profissional
+Camila (CAPS)          Leda    | feminino, gentil
+Rafael (Farmácia)      Charon  | masculino, explicativo
+Patrícia (Regulação)   Aoede   | feminino, cordial
+Beatriz (Escola)       Despina | feminino, didático
+André (SAMU)           Puck    | masculino, seguro
+
+Português brasileiro, ritmo e estilo definidos por profissional. O número
+192 é enviado como "um, nove, dois". Revise os áudios reais antes de publicar:
+a API generativa pode introduzir pausas inesperadas, omitir/acrescentar
+palavras ou variar a pronúncia. Para regravar uma fala, edite seu texto
+em explorar.js ou remova o MP3 correspondente e execute novamente.
+A geração usa apenas os roteiros educativos fictícios; não envie dados
+de pacientes ou informações confidenciais (o nível gratuito pode usar
+entradas e saídas para melhorar os serviços do Google). Validar o conteúdo
+com a SEMUS antes da publicação institucional.
+
+6. TESTAR E PUBLICAR
+Se Python estiver instalado, na pasta extraída:
+  python -m http.server 8000
+Abra http://localhost:8000, Jogar > Explorar a cidade > SAMU > Entrar.
+O André deve falar automaticamente, respeitando a preferência de voz e
+as regras de reprodução do navegador. Se bloqueado, toque em Ouvir.
+Em Tirar dúvidas, selecione uma pergunta após gerar as respectivas respostas.
+Textos permanecem disponíveis se faltar áudio; não usamos voz robótica.
+
+Após gerar e revisar, publique index.html e os demais arquivos públicos
+na raiz da Vercel, incluindo assets/vozes/catalogo.js e todos seus MP3.
+Não publique ferramentas/, GERAR-VOZES.cmd, .vozes-cache/, nenhuma chave ou
+arquivo .env. Não precisa configurar API em Vercel.
+O service worker atualiza sua revisão automaticamente pelo catálogo e
+guarda os arquivos para uso offline (se o dispositivo preservar o cache).
+Aguarde "Disponível offline" com internet e confirme em um aparelho.
+Novas reproduções não consomem a API Gemini; somente tráfego da hospedagem.
+
+DOCUMENTAÇÃO
+https://aistudio.google.com/docs/speech-generation
+https://aistudio.google.com/docs/api-key
+https://aistudio.google.com/docs/pricing
+https://aistudio.google.com/docs/rate-limits
+https://aistudio.google.com/docs/terms

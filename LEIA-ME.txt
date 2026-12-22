@@ -1,6 +1,65 @@
-JORNADA DO SUS — VERSÃO 0.7.1 ROSTOS
+JORNADA DO SUS — VERSÃO 0.11 GEMINI TTS (INTEGRAÇÃO PREPARADA)
 
-NOVIDADES DA VERSÃO 0.7.1
+NOVIDADES DA VERSÃO 0.11
+- Substitui a integração Chirp 3 HD pelo Gemini 3.8 Flash TTS via AI Studio.
+- Sete identidades vocais fixas em português brasileiro, com estilos
+  de fala por profissional, 7 apresentações e 38 respostas.
+- Gerador local sem dependências npm, com conversão de WAV para MP3
+  pelo FFmpeg, teste inicial de uma fala, retomada sem repetir áudios
+  verificados e interrupção quando a API informa cota ou outro erro.
+- O catálogo é atualizado após cada geração. A chave permanece apenas
+  no ambiente local durante a execução; não é incluída no jogo.
+- Não há MP3 reais neste ZIP. Configure uma chave do Free Tier e gere
+  localmente conforme CONFIGURAR-VOZES.txt. O jogo segue em texto sem MP3.
+- Cache PWA 0.11.0 com 35 recursos básicos e os MP3 quando gerados
+  (80 recursos quando completos), incluindo leitura parcial offline.
+- Layout, jogo, histórias, quiz, mapa e progresso permanecem inalterados.
+
+NOVIDADES DA VERSÃO 0.9
+- Jogar abre a seleção de dois estilos: Iniciar missão (jornada existente,
+  seleção de perfil e histórias) ou Explorar a cidade (modo livre).
+- No modo livre, o cidadão começa na residência e pode escolher qualquer
+  um dos sete serviços do mapa. O personagem percorre as ruas e, ao chegar,
+  apresenta as opções Entrar, Tirar dúvidas e Continuar explorando.
+- Entrar apresenta um cenário virtual ilustrado, com a equipe de referência,
+  a função do serviço e as atividades educativas. Tirar dúvidas abre
+  diretamente a conversa com o profissional fictício daquele local.
+- Sete profissionais diferentes e 38 perguntas com respostas pré-escritas:
+  UBS (6), Hospital (6), CAPS (6), Farmácia Municipal (5), Regulação (5),
+  Escola/PSE (5) e SAMU (5). Os links das fontes estão em cada visita.
+- O modo livre mantém a posição do personagem, o conjunto de locais
+  visitados durante a sessão e não interfere no progresso das missões,
+  no quiz ou na pontuação. Sair para a seleção encerra a sessão de visita.
+- Nova integração da Web Speech API (speechSynthesis): ao selecionar uma
+  dúvida, a resposta pode ser lida em voz alta por uma voz em português.
+  Há controles para ligar/desligar a narração automática, ouvir novamente
+  e interromper. Ao mudar de tela ou ocultar o aplicativo, a leitura para.
+- Não há microfone, chatbot de IA, dados de pacientes, chave de API ou
+  servidor para esse recurso. A fala depende das vozes do aparelho.
+  Algumas vozes usam serviços remotos do sistema; portanto, a reprodução
+  offline não é garantida. A resposta escrita sempre está disponível.
+- O modo livre e seus textos e ilustrações entram no cache PWA 0.9.0,
+  com 34 recursos. Os demais recursos e o progresso foram preservados.
+- Os interiores são cenas ilustradas interativas, não mundos 3D.
+- O conteúdo é educativo, não é uma consulta, triagem ou recomendação
+  individualizada. Os locais e personagens são fictícios; confirmar fluxos,
+  serviços e protocolos com a gestão municipal antes do uso institucional.
+
+
+NOVIDADES DA VERSÃO 0.8
+- Uma única UBS interativa (prédio turquesa central). O antigo prédio
+  azul permanece na cidade como cenário genérico, sem cruz nem marcador.
+- Sete missões no perfil cidadão: as cinco anteriores e as histórias
+  Um sorriso bem cuidado e Saúde também se aprende.
+- Escolhas de diálogo alteram os personagens, falas e cenas visitadas.
+  Os caminhos convergem à missão no mapa; não há punição por explorar.
+- A prévia em Jogar > Experimentar histórias permite testar os dois
+  capítulos sem liberar missões nem acumular pontos. A jornada normal
+  mantém os pontos antigos e completa as novas missões em sequência.
+- Perfil agente permanece com cinco missões. Ambos mantêm 30 perguntas.
+- Novo cache 0.8.0 inclui historias.js e quatro ilustrações offline.
+
+NOVIDADES MANTIDAS DA VERSÃO 0.7.1
 - A ilustração da tela inicial agora apresenta os dois mascotes com
   rostos e expressões amigáveis. A composição, o uniforme e as marcas
   institucionais foram preservados. Os sprites das demais telas não
@@ -28,9 +87,8 @@ NOVIDADES MANTIDAS DA VERSÃO 0.6
 - A tela inicial mantém a jornada no mapa, o quiz, as regras e o tutorial.
 - Revisão de ortografia, gramática, terminologia e clareza dos enunciados,
   alternativas, explicações, missões, botões, tutorial e regras do SUS.
-- Os dois prédios de atenção primária no mapa são identificados como UBS.
-  Nas missões que pedem uma UBS, ambos são aceitos. A lista de destinos
-  apresenta uma única opção UBS. Os dois prédios e suas rotas foram mantidos.
+- A V0.6 unificou a nomenclatura das UBS. Na V0.8, apenas a unidade
+  central turquesa é interativa; o outro prédio é cenográfico.
 - O ícone enviado pelo solicitante foi redimensionado para o PWA, a aba do
   navegador e a tela de início; há uma versão maskable com área de proteção.
 - O layout responsivo para celulares e tablets, as marcas institucionais,
@@ -38,7 +96,7 @@ NOVIDADES MANTIDAS DA VERSÃO 0.6
   preservados. Nenhum banco de dados ou painel administrativo foi adicionado.
 
 COMO PUBLICAR NA VERCEL
-1. Extraia o ZIP e abra a pasta JornadaSUS_V0.7.1_Rostos.
+1. Extraia o ZIP e abra a pasta JornadaSUS_V0.11_Gemini.
 2. Substitua os arquivos da versão anterior no repositório GitHub,
    mantendo index.html, manifest.webmanifest, service-worker.js e a pasta
    assets na raiz. Os antigos ícones icon-*.png não são mais utilizados.
@@ -61,17 +119,18 @@ O sistema operacional pode demorar a atualizar o ícone de um app já
 instalado. Evite apagar os dados do jogo: o progresso é armazenado localmente.
 
 CONTEÚDO E PONTUAÇÃO
-Cada perfil (Cidadão e Agente público) tem cinco missões no mapa e
-30 perguntas, todas com quatro alternativas e explicação.
-São 10 missões e 60 perguntas no total. As regras do SUS são compartilhadas.
+O cidadão tem sete missões e o agente público tem cinco. Cada perfil
+possui 30 perguntas com quatro alternativas e explicação.
+São 12 missões e 60 perguntas no total. As regras do SUS são compartilhadas.
 O perfil agente público tem foco inicial no ACS, orientação, acolhimento,
 vigilância e articulação da rede. Não representa todos os cargos.
 Cada missão correta ou questão acertada pela primeira vez vale 10 pontos.
 Uma resposta incorreta não dá pontos, mas é possível conquistá-los ao
 acertar no replay. Não há pontos duplicados por resposta ou missão.
-Pontuação máxima: 350 pontos por perfil.
+Pontuação máxima: 370 pontos no perfil cidadão e 350 no perfil agente.
+O modo de prévia não concede pontos.
 
-A V0.7 mantém o armazenamento "jornada-sus-v0.6". Na mesma origem
+A V0.8 mantém o armazenamento "jornada-sus-v0.6". Na mesma origem
 (endereço do jogo), tenta migrar as primeiras oito perguntas, as missões
 e os pontos já conquistados a partir das versões 0.4/0.5.
 Os créditos dos antigos casos são transferidos às seis perguntas adaptadas
@@ -84,7 +143,7 @@ o progresso dos dois perfis, inclusive as chaves antigas do jogo.
 
 CIDADE E IDENTIDADE
 Cidade fictícia ilustrada de 1536 x 1024, com ruas, animações, zoom,
-dois prédios UBS, escola, CAPS, hospital, Farmácia Municipal, Regulação,
+uma UBS interativa, escola, CAPS, hospital, Farmácia Municipal, Regulação,
 SAMU e residência. A residência é selecionável também pelo agente. O mapa
 não é georreferenciado e não reproduz fielmente Vitória do Mearim.
 O jogo tem aparência 3D, mas funciona como cenário 2D.
@@ -93,23 +152,30 @@ com a SEMUS exibida em branco por meio de CSS.
 
 OFFLINE E ATUALIZAÇÃO
 Após o primeiro carregamento completo e a indicação "Disponível offline",
-o jogo deve abrir sem internet, inclusive mapa, quiz e regras.
+o jogo deve abrir sem internet, inclusive mapa, quiz, regras, histórias e exploração (textos e imagens).
+Na V0.11, os MP3 gerados e cacheados também funcionam offline; a geração exige internet e uma chave Gemini local.
 Links externos das referências oficiais requerem internet.
 A instalação e as atualizações necessitam de internet e contexto seguro
 (HTTPS ou localhost). Para testar localmente em um computador:
   python -m http.server 8000
 e abra http://localhost:8000. Abrir index.html como arquivo local permite
 jogar, mas não habilita a instalação PWA.
-A cada nova versão, altere VERSION no service-worker.js (agora 0.7.1)
+A cada nova versão, altere VERSION no service-worker.js (agora 0.11.0 + revisão do áudio)
 e revise ASSETS. O cache da versão anterior é removido na ativação da nova.
 
 ARQUIVOS
 index.html           Interface do jogo e PWA
 styles.css           Layout, animações e adaptação a tablets
-conteudo.js          Missões e 30 perguntas do cidadão; princípios e locais
+conteudo.js          Sete missões e 30 perguntas do cidadão; princípios e locais
 agentes.js           Missões e 30 perguntas do agente público
+historias.js         Cenas, falas e grafo de escolhas dos dois capítulos
+explorar.js          Sete guias, 38 dúvidas e referências dos serviços
+voz.js               Reprodução de MP3 HD e controles de áudio
+assets/vozes/        Catálogo e MP3 após geração local
+ferramentas/         Gerador oficial de MP3; não publicar credenciais
+CONFIGURAR-VOZES.txt Instruções de geração e publicação
 mapa.js              Rotas, avatar, câmera e interação
-app.js               Navegação, tutorial, quiz, pontuação e migração
+app.js               Navegação, tutorial, quiz, exploração, pontos e migração
 pwa.js               Controles de instalação e atualização
 manifest.webmanifest Aplicativo instalável e ícones
 service-worker.js    Cache offline com versão
@@ -117,6 +183,31 @@ vercel.json          Deploy estático e cache HTTP
 assets/              Artes, marcas e novos ícones PNG
 
 VALIDAÇÃO
+Na V0.11, a integração é preparada para geração local com Gemini TTS.
+Foram verificadas as 45 falas e as sete identidades, a requisição de voz
+documentada, a conversão WAV-MP3, a retomada em catálogo, o bloqueio de
+repetição de chamadas em caso de erro e os recursos offline simulados.
+As chamadas à API foram simuladas, sem conta ou chave real. É necessário
+testar e ouvir os MP3 reais no computador e nos aparelhos antes de publicar.
+Na V0.9 foram executados testes simulados de seleção de modos, viagens
+aos sete serviços, chegada, entrada, diálogos, 38 respostas, narração
+simulada, interrupção, repetição, ausência de voz em português e retorno
+ao mesmo local; também foi verificado que o modo livre não altera os
+pontos nem as missões. Foram repetidos os testes de regressão das 64 rotas,
+12 missões, nove caminhos narrativos, 60 perguntas, pontuação, replay e
+migração. Todos os 34 recursos do novo cache passaram no teste simulado.
+Foram conferidos os arquivos e dimensões das oito novas artes.
+O navegador local não iniciou (binário ausente), por isso faltam conferir
+o layout de telas, a instalação PWA e a reprodução de voz real em aparelhos.
+Recomenda-se testar Android, iPhone e tablet antes do lançamento.
+
+Na V0.8 foram executados testes simulados de 64 pares de rotas,
+sete missões do cidadão e cinco do agente, nove caminhos narrativos,
+prévia sem alteração de progresso, tutorial com a UBS única, as 60
+perguntas, pontuação, repetição, migração e 24 recursos no cache offline.
+O navegador de testes local estava indisponível; conferir a renderização
+e o funcionamento da PWA em aparelho real antes de liberar ao público.
+
 Na versão 0.6, testes simulados de navegação, das 60 perguntas, das 10 missões,
 dos 81 pares de rotas, migração, aceitação dos dois prédios UBS,
 pontuação, repetição sem duplicação e persistência foram executados.
@@ -137,3 +228,16 @@ classificação de risco, sem avaliação automática de sintomas.
 Os cenários são ilustrativos e não substituem a avaliação profissional.
 Validar conteúdo, serviços e fluxos locais com a equipe municipal
 de saúde antes do lançamento institucional.
+
+NOVOS CAPÍTULOS — REFERÊNCIAS
+Ministério da Saúde — Saúde bucal na Atenção Primária à Saúde:
+https://www.gov.br/saude/pt-br/composicao/saps/brasil-sorridente/saude-bucal-na-aps
+Ministério da Saúde — Programa Saúde na Escola:
+https://www.gov.br/saude/pt-br/composicao/saps/pse
+As ilustrações e histórias são fictícias; validar atividades locais antes
+da publicação institucional.
+
+REFERÊNCIA TÉCNICA — VOZ HD
+Gemini TTS:
+https://aistudio.google.com/docs/speech-generation
+https://aistudio.google.com/docs/pricing

@@ -4,7 +4,6 @@
 'use strict';
 const question=(topic,q,a,correct,why)=>({topic,q,a,correct,why});
 const places=[
-  {id:'ubsR',name:'UBS',color:'#339b78',kind:'clinic'},
   {id:'ubs',name:'UBS',color:'#259b87',kind:'clinic'},
   {id:'school',name:'Escola',color:'#d2a34e',kind:'school'},
   {id:'caps',name:'CAPS',color:'#9277ad',kind:'caps'},
@@ -15,11 +14,13 @@ const places=[
   {id:'home',name:'Sua casa',color:'#bf794b',kind:'house'}
 ];
 const missions=[
-  {title:'Caderneta de vacinação',zone:'Imunização',start:'home',question:'A família de Ana quer verificar se a caderneta de vacinação da criança está atualizada. Qual serviço deve procurar para receber orientação?',target:'ubs',accepted:['ubs','ubsR'],explanation:'A equipe da Unidade Básica de Saúde (UBS) acompanha a vacinação e orienta sobre as doses indicadas e os locais de aplicação.'},
-  {title:'Acompanhamento de saúde',zone:'Atenção Primária',start:'home',question:'Paulo tem uma consulta de acompanhamento agendada pela equipe de Saúde da Família. A qual tipo de unidade ele deve retornar?',target:'ubs',accepted:['ubs','ubsR'],explanation:'A UBS de referência acompanha a pessoa ao longo do tempo e ajuda a coordenar o cuidado com os demais serviços.'},
+  {title:'Caderneta de vacinação',zone:'Imunização',start:'home',question:'A família de Ana quer verificar se a caderneta de vacinação da criança está atualizada. Qual serviço deve procurar para receber orientação?',target:'ubs',explanation:'A equipe da Unidade Básica de Saúde (UBS) acompanha a vacinação e orienta sobre as doses indicadas e os locais de aplicação.'},
+  {title:'Acompanhamento de saúde',zone:'Atenção Primária',start:'home',question:'Paulo tem uma consulta de acompanhamento agendada pela equipe de Saúde da Família. A qual tipo de unidade ele deve retornar?',target:'ubs',explanation:'A UBS de referência acompanha a pessoa ao longo do tempo e ajuda a coordenar o cuidado com os demais serviços.'},
   {title:'Cuidado em saúde mental',zone:'Atenção Psicossocial',start:'ubs',question:'Rosa recebeu orientação para buscar um Centro de Atenção Psicossocial. Qual serviço representa esse cuidado na cidade?',target:'caps',explanation:'O CAPS oferece acolhimento e acompanhamento especializado em saúde mental, conforme as necessidades de cada pessoa.'},
   {title:'Acesso a medicamentos',zone:'Assistência Farmacêutica',start:'ubs',question:'Após a consulta, João foi informado de que seu medicamento está disponível na Farmácia Municipal. Onde ele deve se informar sobre a retirada?',target:'pharmacy',explanation:'A assistência farmacêutica apoia o acesso a medicamentos essenciais. A retirada segue as orientações, os documentos e os fluxos locais.'},
-  {title:'Acesso especializado',zone:'Rede de Atenção',start:'ubs',question:'A equipe solicitou uma consulta especializada e orientou o cidadão a procurar o setor que organiza os encaminhamentos. Qual é esse setor?',target:'regulation',explanation:'A regulação organiza o acesso aos serviços de saúde de acordo com as necessidades das pessoas, os critérios e os fluxos da rede.'}
+  {title:'Acesso especializado',zone:'Rede de Atenção',start:'ubs',question:'A equipe solicitou uma consulta especializada e orientou o cidadão a procurar o setor que organiza os encaminhamentos. Qual é esse setor?',target:'regulation',explanation:'A regulação organiza o acesso aos serviços de saúde de acordo com as necessidades das pessoas, os critérios e os fluxos da rede.'},
+  {title:'Um sorriso bem cuidado',zone:'Saúde bucal',story:'bucal',start:'home',question:'Você quer saber como funciona o atendimento odontológico de rotina no SUS. Em qual unidade de referência deve buscar orientação?',target:'ubs',explanation:'A saúde bucal faz parte da Atenção Primária. A UBS de referência pode orientar sobre atendimento odontológico e os fluxos locais.'},
+  {title:'Saúde também se aprende',zone:'Saúde na escola',story:'escola',start:'home',question:'A sua turma recebeu um convite para uma atividade educativa do Programa Saúde na Escola. Em qual local está marcada a atividade desta história?',target:'school',explanation:'O Programa Saúde na Escola articula as equipes de saúde e educação para promover saúde e prevenção na comunidade escolar.'}
 ];
 // A ordem e os índices das respostas corretas das 8 primeiras perguntas foram
 // mantidos para permitir a continuidade do progresso da versão anterior.

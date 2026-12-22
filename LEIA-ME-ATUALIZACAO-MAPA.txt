@@ -1,0 +1,36 @@
+JORNADA DO SUS — ATUALIZAÇÃO 0.11.1 DO MAPA
+
+IMPORTANTE: este pacote é uma atualização complementar da V0.11,
+não uma instalação completa. Seus arquivos de áudio já gerados devem
+permanecer no projeto que está usando no seu computador.
+
+COMO APLICAR
+1. Faça uma cópia de segurança da pasta jogo_sus atual.
+2. Extraia este ZIP em uma pasta separada.
+3. Copie mapa.js, styles.css e service-worker.js para a raiz de jogo_sus
+   e confirme a substituição desses três arquivos.
+4. Copie somente assets/pedestres.webp para a pasta assets do seu jogo.
+   NÃO substitua a pasta assets inteira. NÃO altere assets/vozes/.
+5. O gerador Gemini e o catálogo existente não são alterados.
+   Continue usando GERAR-VOZES.cmd, opção 3, quando a cota voltar.
+
+MELHORIAS
+- Rotas de navegação com curvas suavizadas, setas indicativas em movimento,
+  trecho percorrido em azul discreto e destino marcado no chão.
+- O personagem chega à calçada em frente ao serviço.
+- Personagem principal cerca de 18% menor, sem afetar a tela inicial.
+- Oito pedestres animados, três modelos distintos, andando pelas calçadas.
+- Pedestres não interceptam cliques e respeitam movimento reduzido.
+- Cache PWA 0.11.1 preserva o catálogo e inclui a nova arte.
+
+TESTES
+64 combinações de rotas, movimento de oito pedestres, finalização e descarte
+das animações, 45 falas e 81 arquivos do cache (com MP3 simulados) passaram.
+O mapa foi renderizado por software usando a arte e o canvas reais.
+O navegador local não pôde iniciar por ausência do binário Chromium;
+teste a experiência real no seu computador e nos celulares antes do deploy.
+
+PUBLICAÇÃO
+Após conferir o jogo, publique o mesmo projeto atualizado na Vercel e
+aguarde a atualização PWA. Mantenha seus MP3 e catalogo.js existentes.
+Nenhum áudio, chave de API ou arquivo do Gemini foi incluído neste patch.

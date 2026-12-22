@@ -1,0 +1,17 @@
+ferramentas/
+LEIA-ME.txt
+CONFIGURAR-VOZES.txt
+.env*
+*.pem
+*.key
+*credential*.json
+*credencial*.json
+*service-account*.json
+*service_account*.json
+application_default_credentials.json
+.gcloud/
+.venv/
+*.tmp
+
+GERAR-VOZES.cmd
+.vozes-cache/
