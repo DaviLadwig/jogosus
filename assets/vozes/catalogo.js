@@ -1,6 +1,6 @@
 /* Gerado por ferramentas/gerar-vozes.cjs. Sem credenciais. */
 globalThis.JORNADA_AUDIO_HD = {
-  "revision": "298f72f30235cca0",
+  "revision": "aba5056d40976ca0",
   "entries": {
     "caps/apresentacao": {
       "path": "assets/vozes/caps/apresentacao-e6c8fe95afd1650ae70f.mp3",
@@ -128,12 +128,96 @@ globalThis.JORNADA_AUDIO_HD = {
       "sourceHash": "a91646599dc03f5d7bfc3e00dec37216e5783ab221efbd9229572d2a610f5d7b",
       "audioHash": "311ae427a8e3adbdce26f0f37cb607fdbfe2fed0add6fb7fbc580cd77fd03a58"
     },
+    "pharmacy/resposta-04": {
+      "path": "assets/vozes/pharmacy/resposta-04-33cfee871fddda52bab8.mp3",
+      "text": "O farmacêutico e a equipe que acompanha você podem esclarecer dúvidas sobre a prescrição, os horários e os cuidados necessários. Não altere o tratamento por conta própria.",
+      "voice": "Charon",
+      "sourceHash": "d7a1c7f61f4d09097d3a07e5c31906e6e9808482ccd3a46a480e615875df3a01",
+      "audioHash": "fd9b8c97afea976a5e39cd836927d93fb324e0b24b57b389b4f4d27b14c6c2cf"
+    },
+    "pharmacy/resposta-05": {
+      "path": "assets/vozes/pharmacy/resposta-05-81c9903e55dd3c5c547c.mp3",
+      "text": "Não é uma prática segura. O medicamento indicado para uma pessoa pode não ser adequado para outra. Busque orientação profissional antes de utilizar medicamentos.",
+      "voice": "Charon",
+      "sourceHash": "6863d3a6ffad3578a867938d64c26568e74ea0c770b166216d75fce5a1315d9a",
+      "audioHash": "1ede91f3e22498f749f3c7154a1e73001edae649c3aa5c9e406179c27e27f45d"
+    },
+    "regulation/apresentacao": {
+      "path": "assets/vozes/regulation/apresentacao-f20e572f5434bd56ddc6.mp3",
+      "text": "Olá! Eu sou Patrícia, profissional da Regulação. Aqui organizamos o acesso aos serviços especializados conforme as necessidades e os critérios da rede. Posso ajudar você a conhecer esse caminho.",
+      "voice": "Aoede",
+      "sourceHash": "412d7b99de5e2c66a9cc27db861f4f92b3ba749f172dce7a83750cd7052a24fa",
+      "audioHash": "5aac942e83a624cb9df2b2da29b40d70a13ff2b86db8b7f126b02f0224da6e44"
+    },
+    "regulation/resposta-01": {
+      "path": "assets/vozes/regulation/resposta-01-a64f41d9aab9232edaba.mp3",
+      "text": "É a organização do acesso aos serviços da rede, considerando as necessidades de saúde, os critérios de prioridade e a oferta disponível.",
+      "voice": "Aoede",
+      "sourceHash": "179a7470045ed928e151bb9fc26049b018044f3c4c8c8eb6f034244238c2839f",
+      "audioHash": "80d41ffa39a0266e8b3fdad3102f88930175d260846787ff9e7bb46a96ae01bf"
+    },
+    "regulation/resposta-02": {
+      "path": "assets/vozes/regulation/resposta-02-5ad86005af7c8bdab6f1.mp3",
+      "text": "Geralmente o encaminhamento começa por avaliação de uma equipe de saúde. Quando solicitado, o pedido segue o fluxo de regulação adotado. Confirme o procedimento na unidade de referência.",
+      "voice": "Aoede",
+      "sourceHash": "a1594ffe14604f1565b0c819d0f53c742dca5f766ae7efd1fc3224abae0ed1da",
+      "audioHash": "5414e35081b7c8e2920e8b132c35940af0cbf72a01d5276b22afe5490dc1e24a"
+    },
+    "regulation/resposta-03": {
+      "path": "assets/vozes/regulation/resposta-03-22032d11ed4a4a2c2151.mp3",
+      "text": "Não necessariamente. A organização do acesso pode considerar critérios clínicos, prioridades e protocolos, além da ordem de solicitação conforme o fluxo.",
+      "voice": "Aoede",
+      "sourceHash": "e85aedce04fe140bd0b0dd9689de43a0d81d5f7fa9be7ff23ef61d6000504d6f",
+      "audioHash": "ad28289805a34a95272376f0431d6b9653a6b06954fe1703472e0fd81c8ed03e"
+    },
+    "regulation/resposta-04": {
+      "path": "assets/vozes/regulation/resposta-04-44ad635a474ca60c2b72.mp3",
+      "text": "Procure a unidade que solicitou o atendimento ou o canal indicado pela Regulação local. Mantenha seus contatos atualizados na rede de saúde.",
+      "voice": "Aoede",
+      "sourceHash": "05896b2328047e8674bf7927b82e4de32d423ecd81ea95c6d12747510771159d",
+      "audioHash": "3fa75626c06263f403e2b0437d09c1e1d13b323c121aa40ee17446dea251ccc1"
+    },
+    "regulation/resposta-05": {
+      "path": "assets/vozes/regulation/resposta-05-1a34bf8241bcc5289c54.mp3",
+      "text": "Não posso prometer uma data. A equipe responsável pode explicar a situação do pedido, os critérios aplicados e os próximos passos. Se sua condição mudar, procure avaliação de saúde.",
+      "voice": "Aoede",
+      "sourceHash": "4eccba4b5f17662e5c9b124b10a8ef96368b7824bfb9c8f1e3376f90d4668bc0",
+      "audioHash": "a7817701cc4f7145bd7119c7bd6c8e06aac2926aff3da466f7c6f325773f16fa"
+    },
     "samu/apresentacao": {
       "path": "assets/vozes/samu/apresentacao-0b8cde8c30bbac0f4ec3.mp3",
       "text": "Olá! Eu sou André, profissional de enfermagem do SAMU. Seja bem-vindo à nossa visita virtual! Vou explicar quando acionar o SAMU e como funciona o atendimento pelo telefone 192.",
       "voice": "Puck",
       "sourceHash": "c35729f3d1582339f62923d81c0fd43387993f0fece3df89f2e54c9180b7cd56",
       "audioHash": "8d128fb2357f0f6ea13ce61a0291853f749274b7cc7d994ee044dd2295d65e13"
+    },
+    "school/apresentacao": {
+      "path": "assets/vozes/school/apresentacao-8ec32c4b6f9a392cde3b.mp3",
+      "text": "Oi! Eu sou Beatriz, professora. Seja bem-vindo à escola! Aqui também aprendemos a cuidar da saúde. Vou contar como o Programa Saúde na Escola aproxima a educação e a saúde.",
+      "voice": "Despina",
+      "sourceHash": "2855278dfc59fc5995649dddcb4b792649d9796fa3b989666ed51b745168443e",
+      "audioHash": "5d893186d31cc266c60630fc2bca707d15dec32e9087063cd7b1de1fade271bc"
+    },
+    "school/resposta-01": {
+      "path": "assets/vozes/school/resposta-01-aa67bd35cffcb1cad0f2.mp3",
+      "text": "É uma iniciativa de articulação entre saúde e educação que contribui para a formação integral dos estudantes por meio de ações de promoção da saúde e prevenção.",
+      "voice": "Despina",
+      "sourceHash": "a54e6f1d3ffc3e3935ce64b20972afa952ccf90b2f28a6150ba118ece883d117",
+      "audioHash": "19ed55f1209bfbe1a390ec7b3e4aeb03fbf4524753a1ff5c898febf0030fe3bf"
+    },
+    "school/resposta-02": {
+      "path": "assets/vozes/school/resposta-02-29ec728437a4c20f69e4.mp3",
+      "text": "Podem ocorrer ações de saúde bucal, alimentação adequada, prevenção de violências e outras atividades, conforme o planejamento conjunto das equipes de saúde e educação.",
+      "voice": "Despina",
+      "sourceHash": "42d6774a5ce161d865a4f4cfef224ed34d962f3900ce7b2e28294e365d43d651",
+      "audioHash": "83cb402a36b8795575acd5904e3d44e93de2976ee88b97d1bbb9e374958793ed"
+    },
+    "school/resposta-03": {
+      "path": "assets/vozes/school/resposta-03-836bd31bca7d7e99d9e2.mp3",
+      "text": "Não. As atividades educativas e preventivas complementam o cuidado. Quando necessário, a equipe orienta o estudante e a família a buscar atendimento na unidade de referência.",
+      "voice": "Despina",
+      "sourceHash": "32e1dac025e361e2e89d5fc53f613d1d4d7c87ffc0325bef3d7d7c625afd6882",
+      "audioHash": "27f9ff27bcff8c4de6a7563226072691dfe675faa526c7f68cf72c224d931c8b"
     },
     "ubs/apresentacao": {
       "path": "assets/vozes/ubs/apresentacao-52b0d26e332d9791d043.mp3",
