@@ -1,6 +1,6 @@
 /* Gerado por ferramentas/gerar-vozes.cjs. Sem credenciais. */
 globalThis.JORNADA_AUDIO_HD = {
-  "revision": "aba5056d40976ca0",
+  "revision": "b87f56b2348b11b4",
   "entries": {
     "caps/apresentacao": {
       "path": "assets/vozes/caps/apresentacao-e6c8fe95afd1650ae70f.mp3",
@@ -191,6 +191,41 @@ globalThis.JORNADA_AUDIO_HD = {
       "sourceHash": "c35729f3d1582339f62923d81c0fd43387993f0fece3df89f2e54c9180b7cd56",
       "audioHash": "8d128fb2357f0f6ea13ce61a0291853f749274b7cc7d994ee044dd2295d65e13"
     },
+    "samu/resposta-01": {
+      "path": "assets/vozes/samu/resposta-01-5df43031ac516e6466a2.mp3",
+      "text": "Ligue para 192 em situações reais de urgência ou emergência, como acidentes graves, dificuldade intensa para respirar ou suspeita de infarto ou acidente vascular cerebral. A central orientará o atendimento.",
+      "voice": "Puck",
+      "sourceHash": "7dd68493c70743efe0c9e116567c0e9f9b83d47821f8641f079631e54f74cde6",
+      "audioHash": "113b2aee5c34d1b9796d5f631535abdcff69f94a76fc99a25801f1362ad64881"
+    },
+    "samu/resposta-02": {
+      "path": "assets/vozes/samu/resposta-02-a6180eb473dc49dea50c.mp3",
+      "text": "Informe com calma onde a pessoa está, o que aconteceu e o estado dela. Responda às perguntas da central e siga as orientações fornecidas.",
+      "voice": "Puck",
+      "sourceHash": "04da1e7d6bf1364fe84eeee098d759bc8aaaba2be3b7e75ae42432a052d1a458",
+      "audioHash": "01a89739140d421f5cd3fbdde0ab67544dbe8be8a4ec174062e7f2600a8610c9"
+    },
+    "samu/resposta-03": {
+      "path": "assets/vozes/samu/resposta-03-c7b68456404b8b9740c0.mp3",
+      "text": "A central de regulação avalia cada solicitação e define a resposta adequada. Pode oferecer orientações ou indicar o envio de uma equipe, conforme a necessidade.",
+      "voice": "Puck",
+      "sourceHash": "6cab7d70c41318a8a19a66a59c481dcf075b32728817263691f288b52047ae4c",
+      "audioHash": "4b96ff3c1cd1c704772cfc08d4ab811aa22784b5f6416fc2ba1c897e8dc8a6b7"
+    },
+    "samu/resposta-04": {
+      "path": "assets/vozes/samu/resposta-04-41db96039cf4ef2aff77.mp3",
+      "text": "O SAMU é destinado ao atendimento de urgências e emergências, não ao transporte de rotina. Consulte a equipe de saúde sobre os meios de acesso aos atendimentos agendados.",
+      "voice": "Puck",
+      "sourceHash": "1a25c8907f0127fc6defeec6047d2a0ee8a79727f922fdcc5c0045dd0822161d",
+      "audioHash": "f5db41af9c4d1e3864b2e9b1d9f17b4f3958b1e8df8af2eda3e04fad55f0794b"
+    },
+    "samu/resposta-05": {
+      "path": "assets/vozes/samu/resposta-05-a67ab7c42f68f6f18fa3.mp3",
+      "text": "Não use a base do jogo como destino real. Em uma emergência, ligue para 192 e siga as orientações da central. Esta visita é apenas educativa.",
+      "voice": "Puck",
+      "sourceHash": "10d1bb98876fe311d2332c005b52f2223bb3d6491fac36c566c050f80a344d45",
+      "audioHash": "bf89b8731085fbff2ebf159fdb6712c75cc95bd36d18e23c60014c1a928ae8df"
+    },
     "school/apresentacao": {
       "path": "assets/vozes/school/apresentacao-8ec32c4b6f9a392cde3b.mp3",
       "text": "Oi! Eu sou Beatriz, professora. Seja bem-vindo à escola! Aqui também aprendemos a cuidar da saúde. Vou contar como o Programa Saúde na Escola aproxima a educação e a saúde.",
@@ -218,6 +253,20 @@ globalThis.JORNADA_AUDIO_HD = {
       "voice": "Despina",
       "sourceHash": "32e1dac025e361e2e89d5fc53f613d1d4d7c87ffc0325bef3d7d7c625afd6882",
       "audioHash": "27f9ff27bcff8c4de6a7563226072691dfe675faa526c7f68cf72c224d931c8b"
+    },
+    "school/resposta-04": {
+      "path": "assets/vozes/school/resposta-04-d2a1af26b133f3452e96.mp3",
+      "text": "A escola e a equipe de saúde podem informar as famílias sobre as ações planejadas e orientar sobre os cuidados necessários, respeitando a participação e os consentimentos aplicáveis.",
+      "voice": "Despina",
+      "sourceHash": "ad7b3938ed81b4f23f3e0d30344bfb7f94252ed316012e639dde2ccdc5d75378",
+      "audioHash": "d03d465bf31adbf6021f0df01429cc6615db5b4f3d76196a13f6658cd8f0a2e9"
+    },
+    "school/resposta-05": {
+      "path": "assets/vozes/school/resposta-05-7f3128b2c48c1d2a669f.mp3",
+      "text": "A privacidade e o respeito são essenciais. Informações pessoais de saúde devem receber tratamento adequado, sem exposição desnecessária a colegas ou outras pessoas.",
+      "voice": "Despina",
+      "sourceHash": "6b1a31b367fd08f93c7d0d263c3078289d1e2089706a5028821a4045baa7bd18",
+      "audioHash": "f68b9bdd1b70486914cdf87b6e4e4c60f3fcafcb96b55c762c30994acbc8d7ba"
     },
     "ubs/apresentacao": {
       "path": "assets/vozes/ubs/apresentacao-52b0d26e332d9791d043.mp3",
